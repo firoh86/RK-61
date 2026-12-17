@@ -1,0 +1,21 @@
+# Compilación (se regenera con CMake)
+build/
+out/
+cmake-build-*/
+
+# IDE y sistema
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Registros y temporales
+*.log
+*.tmp
+*.bak
+
+# Material personal de trabajo (no forma parte del proyecto)
+documentacion/rubi info/
