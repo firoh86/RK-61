@@ -1,0 +1,137 @@
+{
+  "name": "Pop Hit Brass",
+  "category": "Brass",
+  "description": "Brass híbrido potente estilo finales de los 80 (Michael Jackson, Quincy Jones, synth-pop). Macro 1 abre el filtro y el índice FM; Macro 2 ajusta el color.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -9,
+      "osc": {
+        "wave": "Saw",
+        "unison": 4,
+        "detune": 18,
+        "spread": 0.7
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 700,
+        "resonance": 0.18,
+        "env_amount": 0.65,
+        "key_track": 0.5,
+        "velocity": 0.45,
+        "attack": 12,
+        "decay": 320,
+        "sustain": 0.45,
+        "release": 220
+      },
+      "amp": {
+        "attack": 8,
+        "decay": 400,
+        "sustain": 0.85,
+        "release": 220,
+        "velocity": 0.8
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.5,
+        "depth": 0,
+        "destination": "Pitch",
+        "wheel": 0.18
+      }
+    },
+    {
+      "engine": "FM",
+      "level": -14,
+      "fm": {
+        "algorithm": "4>3>2>1",
+        "feedback": 0.45,
+        "key_scale": 0.2,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.9,
+            "velocity": 0.7,
+            "attack": 5,
+            "decay": 600,
+            "sustain": 0.7,
+            "release": 200
+          },
+          {
+            "ratio": 1,
+            "level": 0.55,
+            "velocity": 0.8,
+            "attack": 8,
+            "decay": 350,
+            "sustain": 0.4,
+            "release": 180
+          },
+          {
+            "ratio": 2,
+            "level": 0.35,
+            "velocity": 0.6,
+            "attack": 4,
+            "decay": 220,
+            "sustain": 0.2,
+            "release": 150
+          },
+          {
+            "ratio": 1,
+            "level": 0.25,
+            "velocity": 0.5,
+            "attack": 2,
+            "decay": 180,
+            "sustain": 0.1,
+            "release": 120
+          }
+        ]
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 6500,
+        "resonance": 0.1,
+        "key_track": 0.4
+      },
+      "amp": {
+        "attack": 6,
+        "decay": 500,
+        "sustain": 0.85,
+        "release": 220,
+        "velocity": 0.8
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Timbre",
+        "amount": 0.6
+      }
+    ]
+  },
+  "fx": {
+    "drive": 0.12,
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.42
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.55,
+      "decay": 1.6,
+      "tone": 0.65,
+      "mix": 0.22
+    },
+    "eq": {
+      "low": 2.0,
+      "mid": 0,
+      "high": 1.5
+    }
+  }
+}

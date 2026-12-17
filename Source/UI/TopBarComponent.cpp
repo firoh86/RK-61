@@ -69,8 +69,9 @@ void TopBarComponent::rebuildPresetList()
     {
         const auto category = bank[i].category;
         juce::PopupMenu sub;
+        int number = 0;   // posición dentro de la categoría: «01-Nombre» (D-086)
         for (; i < bank.size() && bank[i].factory && bank[i].category == category; ++i)
-            sub.addItem (i + 1, bank[i].name, true, i == presets.getCurrentIndex());
+            sub.addItem (i + 1, juce::String (++number).paddedLeft ('0', 2) + "-" + bank[i].name, true, i == presets.getCurrentIndex());
         root->addSubMenu (category, sub, true, nullptr, presets.getCurrentIndex() >= 0 && bank[presets.getCurrentIndex()].factory
                                                              && bank[presets.getCurrentIndex()].category == category);
     }
@@ -83,7 +84,17 @@ void TopBarComponent::rebuildPresetList()
         root->addItem (i + 1, bank[i].name);
 
     if (presets.getCurrentIndex() >= 0)
-        presetBox.setSelectedId (presets.getCurrentIndex() + 1, juce::dontSendNotification);
+    {
+        // El visor muestra «Categoría · 01-Nombre» (D-090); el menú conserva solo «01-Nombre» dentro de su categoría.
+        const int cur = presets.getCurrentIndex();
+        int number = 0;
+        for (int k = 0; k <= cur; ++k)
+            if (bank[k].factory && bank[k].category == bank[cur].category)
+                ++number;
+        const auto label = bank[cur].factory ? juce::String (number).paddedLeft ('0', 2) + "-" + bank[cur].name : bank[cur].name;
+        presetBox.setSelectedId (cur + 1, juce::dontSendNotification);
+        presetBox.setText (bank[cur].category + " " + juce::String::charToString ((juce::juce_wchar) 0x00b7) + " " + label, juce::dontSendNotification);
+    }
     else
         presetBox.setText (presets.getCurrentPresetName(), juce::dontSendNotification);
 
@@ -328,7 +339,8 @@ void TopBarComponent::resized()
     r.removeFromRight (6);
 
     // Centro: navegación de presets
-    auto centre = r.withSizeKeepingCentre (juce::jmin (r.getWidth(), 580), r.getHeight());
+    // El visor usa todo el hueco libre (D-089): antes el bloque se limitaba a 580 px y sobraba aire a los lados.
+    auto centre = r.withSizeKeepingCentre (juce::jmax (juce::jmin (r.getWidth(), 580), r.getWidth() - 20), r.getHeight());
     prevButton.setBounds (centre.removeFromLeft (28));
     centre.removeFromLeft (4);
     nextButton.setBounds (centre.removeFromLeft (28));

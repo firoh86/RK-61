@@ -1,0 +1,99 @@
+{
+  "name": "Crystal E.Piano",
+  "category": "E.Piano",
+  "description": "El E.Piano del DX7: dos pares 1:1, con el operador 4 a razón 14 para el «tine» metálico del ataque, sensible a la velocidad; chorus suave. Base: preset de fábrica «FM E.Piano». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "FM",
+      "level": -3,
+      "fm": {
+        "algorithm": "4>3 + 2>1",
+        "feedback": 0.0,
+        "key_scale": 0.35,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.95,
+            "velocity": 0.3,
+            "attack": 1,
+            "decay": 2000,
+            "sustain": 0.0,
+            "release": 300
+          },
+          {
+            "ratio": 1,
+            "level": 0.38,
+            "velocity": 0.8,
+            "attack": 1,
+            "decay": 1300,
+            "sustain": 0.0,
+            "release": 300
+          },
+          {
+            "ratio": 1,
+            "level": 0.75,
+            "velocity": 0.2,
+            "attack": 1,
+            "decay": 1500,
+            "sustain": 0.0,
+            "release": 300
+          },
+          {
+            "ratio": 14,
+            "level": 0.38,
+            "velocity": 0.9,
+            "attack": 1,
+            "decay": 180,
+            "sustain": 0.0,
+            "release": 120
+          }
+        ]
+      },
+      "filter": {
+        "cutoff": 20000,
+        "resonance": 0,
+        "key_track": 0
+      },
+      "amp": {
+        "attack": 2,
+        "sustain": 1,
+        "release": 300,
+        "velocity": 0.6
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Timbre",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I",
+      "mix": 0.4
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.5,
+      "decay": 1.8,
+      "tone": 0.5,
+      "mix": 0.14
+    }
+  }
+}

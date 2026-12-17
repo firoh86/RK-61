@@ -1,0 +1,75 @@
+{
+  "name": "Gospel Rock Organ",
+  "category": "Organ",
+  "description": "Drawbars 88 8800 004, escáner C3 y Leslie en modo Wheel: rueda abajo = lento, arriba = rápido. Sin dinámica, como el órgano real. Base: preset de fábrica «Gospel Organ / Rock Organ». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Organ",
+      "level": -10,
+      "organ": {
+        "drawbars": [
+          8,
+          8,
+          8,
+          8,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "percussion": "Off",
+        "click": 0.55,
+        "vibrato": "C3"
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 10000,
+        "resonance": 0,
+        "key_track": 0
+      },
+      "amp": {
+        "attack": 3,
+        "decay": 10,
+        "sustain": 1,
+        "release": 45,
+        "velocity": 0
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Timbre",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": true,
+      "speed": "Wheel",
+      "drive": 0.45,
+      "mix": 1.0
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.5,
+      "decay": 1.6,
+      "tone": 0.5,
+      "mix": 0.14
+    }
+  }
+}

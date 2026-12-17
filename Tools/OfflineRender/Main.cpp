@@ -2687,6 +2687,132 @@ std::vector<LibraryPreset> buildSynth80sLibrary()
         add ("Poly", "Bright Poly", "Acordes de sierra brillantes y abiertos, con chorus doble: para riffs.", m);
     }
 
+    {
+        // Acompañamiento analógico de acordes (estilo Prophet-5): sierra doble + pulso con PWM lento, filtro que entra y se cierra.
+        ParamMap m;
+        partial (m, 0, { 0, 0.5f, 2, 6.0f, 0.8f, 0, 0.0f, 0.0f, -0.1f },
+                       { 0, 1300.0f, 0.2f, 0.5f, 0.6f, 0.4f, 2.0f, 450.0f, 0.3f, 250.0f },
+                       { 2.0f, 700.0f, 0.6f, 250.0f, 0.55f }, { 2, 0.6f, 0.0f, 2, 0.0f, 0.3f });
+        partial (m, 1, { 1, 0.5f, 1, 0.0f, 0.5f, 0, -5.0f, -3.0f, 0.1f },
+                       { 0, 1300.0f, 0.2f, 0.5f, 0.6f, 0.4f, 2.0f, 450.0f, 0.3f, 250.0f },
+                       { 2.0f, 700.0f, 0.6f, 250.0f, 0.55f }, { 0, 0.6f, 0.35f, 2, 0.0f, 0.3f });
+        effects (m, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.4f, 1.4f, 0.55f, 0.18f });
+        add ("Poly", "Synth Comp", "Acompañamiento analógico de acordes estilo Prophet-5: sierra doble y pulso con PWM lento, filtro que entra con la fuerza y se cierra; seco y con cuerpo.", m);
+    }
+
+    // ---------------- Estilo Moog y mezclas de motores (D-081) ----------------
+    {
+        auto mono = [] (ParamMap& m, float glideMs) { m.insert (m.end(), { { ParamIDs::voiceMode, 1 }, { ParamIDs::glideTime, glideMs }, { ParamIDs::glideMode, 1 } }); };
+        const Lfo noLfo { 0, 5.0f, 0.0f, 0, 0.0f, 0.1f };
+        const Fx dry { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, false, 0.5f, 2.0f, 0.5f, 0.15f };
+
+        {   // Funk Bass: filtro que ladra, mucha fuerza = más apertura
+            ParamMap m;
+            const Flt f { 0, 420.0f, 0.42f, 0.8f, 0.45f, 0.6f, 1.0f, 170.0f, 0.12f, 90.0f };
+            const Amp a { 1.0f, 380.0f, 0.8f, 70.0f, 0.55f };
+            partial (m, 0, { 0, 0.5f, 1, 0.0f, 0.5f, 0, 0.0f, -5.0f, 0.0f }, f, a, noLfo);
+            partial (m, 1, { 1, 0.5f, 1, 0.0f, 0.5f, -12, 0.0f, -5.0f, 0.0f }, f, a, noLfo);
+            partial (m, 2, { 0, 0.5f, 1, 0.0f, 0.5f, 0, 6.0f, -10.0f, 0.0f }, f, a, noLfo);
+            mono (m, 0.0f); effects (m, dry);
+            add ("Bass", "Funk Bass", "Bajo monofónico de funk: sierra, cuadrada una octava abajo y sierra desafinada con filtro resonante que ladra al atacar; cuanto más fuerte, más abre.", m);
+        }
+        {   // Taurus Bass: graves de pedal, largos y cerrados
+            ParamMap m;
+            const Flt f { 0, 300.0f, 0.2f, 0.3f, 0.3f, 0.4f, 4.0f, 700.0f, 0.55f, 400.0f };
+            const Amp a { 6.0f, 1400.0f, 0.9f, 700.0f, 0.4f };
+            partial (m, 0, { 0, 0.5f, 1, 0.0f, 0.5f, -12, 0.0f, -4.0f, 0.0f }, f, a, noLfo);
+            partial (m, 1, { 0, 0.5f, 1, 0.0f, 0.5f, 0, 6.0f, -9.0f, 0.0f }, f, a, noLfo);
+            partial (m, 2, { 3, 0.5f, 1, 0.0f, 0.5f, -24, 0.0f, -6.0f, 0.0f }, f, a, noLfo);
+            mono (m, 0.0f); effects (m, dry);
+            add ("Bass", "Taurus Bass", "Bajo de pedal: sierra una octava abajo, sierra desafinada y un seno dos octavas abajo, con el filtro cerrado, ataque suave y release largo.", m, ModDest::PWM, 0.6f, 2);
+        }
+        {   // Moog Brass: metal con el filtro que se abre despacio
+            ParamMap m;
+            const Flt f { 0, 500.0f, 0.18f, 0.7f, 0.5f, 0.35f, 130.0f, 700.0f, 0.55f, 250.0f };
+            const Amp a { 45.0f, 600.0f, 0.95f, 220.0f, 0.5f };
+            const Lfo vib { 0, 5.2f, 0.0f, 0, 300.0f, 0.35f };
+            partial (m, 0, { 0, 0.5f, 2, 8.0f, 0.5f, 0, 0.0f, -4.0f, 0.0f }, f, a, vib);
+            partial (m, 1, { 0, 0.5f, 1, 0.0f, 0.5f, 0, -7.0f, -6.0f, 0.0f }, f, a, vib);
+            partial (m, 2, { 1, 0.42f, 1, 0.0f, 0.5f, -12, 0.0f, -9.0f, 0.0f }, f, a, vib);
+            effects (m, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.35f, 1.3f, 0.5f, 0.12f });
+            add ("Poly", "Moog Brass", "Metal analógico polifónico: dos sierras y una cuadrada grave con el filtro que se abre despacio al atacar y se cierra; vibrato con la rueda.", m, ModDest::PWM, 0.6f, 0, 1.0f);
+        }
+        {   // Fat Solo Lead: tres osciladores, glide largo
+            ParamMap m;
+            const Flt f { 0, 1500.0f, 0.28f, 0.35f, 0.8f, 0.35f, 4.0f, 450.0f, 0.6f, 150.0f };
+            const Amp a { 4.0f, 500.0f, 1.0f, 170.0f, 0.45f };
+            const Lfo vib { 0, 5.2f, 0.0f, 0, 260.0f, 0.6f };
+            partial (m, 0, { 0, 0.5f, 3, 10.0f, 0.7f, 0, 0.0f, -6.0f, 0.0f }, f, a, vib);
+            partial (m, 1, { 1, 0.45f, 1, 0.0f, 0.5f, 0, 8.0f, -6.0f, 0.0f }, f, a, vib);
+            partial (m, 2, { 0, 0.5f, 1, 0.0f, 0.5f, -12, 0.0f, -5.0f, 0.0f }, f, a, vib);
+            mono (m, 90.0f);
+            effects (m, { false, 0, 0.3f, true, 375.0f, 0.3f, 0.15f, true, 0.5f, 1.6f, 0.55f, 0.12f });
+            add ("Lead", "Fat Solo Lead", "Solista gordo de tres osciladores (sierra triple, pulso y sierra grave) con glide largo en legato, eco y vibrato con la rueda.", m, ModDest::PWM, 0.6f, 0, 1.0f);
+        }
+        {   // Moog Pluck: golpe de filtro resonante, sin sostenido
+            ParamMap m;
+            const Flt f { 0, 320.0f, 0.3f, 0.8f, 0.6f, 0.5f, 1.0f, 380.0f, 0.1f, 160.0f };
+            const Amp a { 1.0f, 700.0f, 0.12f, 180.0f, 0.6f };
+            partial (m, 0, { 0, 0.5f, 1, 0.0f, 0.5f, 0, 0.0f, -4.0f, 0.0f }, f, a, noLfo);
+            partial (m, 1, { 1, 0.4f, 1, 0.0f, 0.5f, 0, 6.0f, -5.0f, 0.0f }, f, a, noLfo);
+            effects (m, { false, 0, 0.3f, true, 375.0f, 0.3f, 0.16f, true, 0.4f, 1.2f, 0.5f, 0.12f });
+            add ("Pluck", "Moog Pluck", "Pluck de dos osciladores: el filtro resonante se abre de golpe y se cierra en medio segundo, con una cola breve; con eco.", m);
+        }
+        {   // Moog Flute: triangular con vibrato retardado
+            ParamMap m;
+            const Flt f { 1, 1500.0f, 0.08f, 0.25f, 0.6f, 0.2f, 60.0f, 300.0f, 0.6f, 180.0f };
+            const Amp a { 70.0f, 300.0f, 0.9f, 180.0f, 0.4f };
+            const Lfo vib { 0, 5.0f, 0.1f, 0, 500.0f, 0.4f };
+            partial (m, 0, { 2, 0.5f, 1, 0.0f, 0.5f, 0, 0.0f, -3.0f, 0.0f }, f, a, vib);
+            partial (m, 1, { 3, 0.5f, 1, 0.0f, 0.5f, 12, 0.0f, -14.0f, 0.0f }, f, a, vib);
+            mono (m, 25.0f);
+            effects (m, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.55f, 2.0f, 0.55f, 0.2f });
+            add ("Lead", "Moog Flute", "Flauta analógica: triangular con un seno una octava arriba, ataque lento y vibrato que entra tarde; monofónica con glide corto.", m, ModDest::PWM, 0.6f, 2, 1.0f);
+        }
+        {   // Piano Bloom: martillo de piano que florece en un pad (se toca con la fuerza)
+            ParamMap m;
+            auto id = [] (int n, const char* x) { return ParamIDs::partial (n, x); };
+            m.insert (m.end(), { { id (0, P::active), 1 }, { id (0, P::mode), 1 }, { id (0, P::level), -2.0f },
+                                 { id (0, P::pnHard), 0.5f }, { id (0, P::pnDecay), 1.0f }, { id (0, P::pnDetune), 1.3f }, { id (0, P::pnInharm), 1.0f },
+                                 { id (0, P::pnThump), 0.35f }, { id (0, P::pnBody), 0.45f }, { id (0, P::pnWidth), 0.45f },
+                                 { id (0, P::fltType), 0 }, { id (0, P::fltCutoff), 20000.0f }, { id (0, P::fltRes), 0.0f }, { id (0, P::fltKey), 0.0f },
+                                 { id (0, P::fltEnv), 0.0f }, { id (0, P::ampAttack), 1.0f }, { id (0, P::ampRelease), 300.0f }, { id (0, P::ampVel), 1.0f },
+                                 { id (0, P::lfoDepth), 0.0f }, { id (0, P::lfoWheel), 0.0f } });
+            partial (m, 1, { 0, 0.5f, 3, 14.0f, 0.85f, 0, 0.0f, -20.0f, 0.0f },
+                           { 0, 1400.0f, 0.12f, 0.2f, 0.5f, 0.1f, 40.0f, 900.0f, 0.6f, 800.0f },
+                           { 450.0f, 1500.0f, 0.85f, 1200.0f, 0.15f }, { 0, 5.0f, 0.0f, 0, 0.0f, 0.2f });
+            m.insert (m.end(), { { id (2, P::active), 1 }, { id (2, P::mode), 5 }, { id (2, P::level), -16.0f },
+                                 { id (2, P::mdType), 2 }, { id (2, P::mdHard), 0.8f }, { id (2, P::mdDecay), 0.6f }, { id (2, P::mdDamp), 0.4f },
+                                 { id (2, P::mdPos), 0.4f }, { id (2, P::mdMotRate), 5.0f }, { id (2, P::mdMotDepth), 0.0f },
+                                 { id (2, P::fltType), 1 }, { id (2, P::fltCutoff), 7000.0f }, { id (2, P::fltRes), 0.05f }, { id (2, P::fltKey), 0.5f },
+                                 { id (2, P::fltEnv), 0.0f }, { id (2, P::ampAttack), 1.0f }, { id (2, P::ampRelease), 400.0f }, { id (2, P::ampVel), 0.9f },
+                                 { id (2, P::lfoDepth), 0.0f }, { id (2, P::lfoWheel), 0.0f } });
+            effects (m, { true, 1, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.65f, 2.6f, 0.5f, 0.2f });
+            add ("Poly", "Piano Bloom", "Piano, pad y cristal en una nota: tocado suave se oye el colchón de sierras; tocado fuerte entra el martillo del piano y un destello de campana.", m, ModDest::PWM, 0.6f, 2);
+        }
+        {   // Wood Organ: órgano hueco con golpe de marimba al atacar
+            ParamMap m;
+            auto id = [] (int n, const char* x) { return ParamIDs::partial (n, x); };
+            m.insert (m.end(), { { id (0, P::active), 1 }, { id (0, P::mode), 6 }, { id (0, P::level), 0.0f },
+                                 { id (0, P::ogPerc), 0 }, { id (0, P::ogPercFast), 1.0f }, { id (0, P::ogClick), 0.3f }, { id (0, P::ogVib), 0 },
+                                 { id (0, P::fltType), 1 }, { id (0, P::fltCutoff), 9000.0f }, { id (0, P::fltRes), 0.0f }, { id (0, P::fltKey), 0.0f },
+                                 { id (0, P::fltEnv), 0.0f }, { id (0, P::ampAttack), 3.0f }, { id (0, P::ampDecay), 10.0f }, { id (0, P::ampSustain), 1.0f },
+                                 { id (0, P::ampRelease), 60.0f }, { id (0, P::ampVel), 0.0f }, { id (0, P::lfoDepth), 0.0f }, { id (0, P::lfoWheel), 0.0f } });
+            const char* reg = "008060400";
+            for (int d = 0; d < 9; ++d)
+                m.push_back ({ ParamIDs::partial (0, P::ogDrawbar (d)), (float) (reg[d] - '0') });
+            m.insert (m.end(), { { id (1, P::active), 1 }, { id (1, P::mode), 5 }, { id (1, P::level), -8.0f },
+                                 { id (1, P::mdType), 1 }, { id (1, P::mdHard), 0.65f }, { id (1, P::mdDecay), 0.35f }, { id (1, P::mdDamp), 0.5f },
+                                 { id (1, P::mdPos), 0.4f }, { id (1, P::mdMotRate), 5.0f }, { id (1, P::mdMotDepth), 0.0f },
+                                 { id (1, P::fltType), 1 }, { id (1, P::fltCutoff), 5000.0f }, { id (1, P::fltRes), 0.05f }, { id (1, P::fltKey), 0.5f },
+                                 { id (1, P::fltEnv), 0.0f }, { id (1, P::ampAttack), 1.0f }, { id (1, P::ampRelease), 200.0f }, { id (1, P::ampVel), 0.5f },
+                                 { id (1, P::lfoDepth), 0.0f }, { id (1, P::lfoWheel), 0.0f } });
+            leslie (m, { false, 2, 0.2f, 1.0f });
+            effects (m, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.4f, 1.3f, 0.5f, 0.12f });
+            add ("Organ", "Wood Organ", "Órgano hueco con un golpe de marimba al atacar: cada nota arranca con un transitorio de madera y sigue como órgano, sin Leslie.", m, ModDest::Timbre, 1.0f);
+        }
+    }
+
     // ---------------- STRINGS ----------------
     {
         ParamMap m;
@@ -2949,6 +3075,22 @@ std::vector<LibraryPreset> buildSynth80sLibrary()
         m.insert (m.end(), { { ParamIDs::voiceMode, 1 }, { ParamIDs::glideTime, 28.0f }, { ParamIDs::glideMode, 1 } });
         effects (m, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, false, 0.5f, 2.0f, 0.5f, 0.15f });
         add ("Bass", "Moog Bass", "Bajo monofónico de tres osciladores (sierra, cuadrada una octava abajo y sierra desafinada) con glide corto y filtro resonante.", m);
+    }
+    {
+        // Bajo de tres osciladores: sierra, pulso con PWM lento (movimiento) y cuadrada una octava abajo; filtro LP24 con golpe corto.
+        ParamMap m;
+        partial (m, 0, { 0, 0.5f, 1, 0.0f, 0.5f, 0, 0.0f, -5.0f, 0.0f },
+                       { 0, 520.0f, 0.25f, 0.55f, 0.4f, 0.3f, 1.0f, 220.0f, 0.25f, 100.0f },
+                       { 1.0f, 500.0f, 0.9f, 90.0f, 0.5f }, { 0, 5.0f, 0.0f, 0, 0.0f, 0.1f });
+        partial (m, 1, { 1, 0.38f, 1, 0.0f, 0.5f, 0, 7.0f, -6.0f, 0.0f },
+                       { 0, 520.0f, 0.25f, 0.55f, 0.4f, 0.3f, 1.0f, 220.0f, 0.25f, 100.0f },
+                       { 1.0f, 500.0f, 0.9f, 90.0f, 0.5f }, { 0, 0.5f, 0.3f, 2, 0.0f, 0.1f });
+        partial (m, 2, { 1, 0.5f, 1, 0.0f, 0.5f, -12, 0.0f, -4.0f, 0.0f },
+                       { 0, 520.0f, 0.25f, 0.55f, 0.4f, 0.3f, 1.0f, 220.0f, 0.25f, 100.0f },
+                       { 1.0f, 500.0f, 0.9f, 90.0f, 0.5f }, { 0, 5.0f, 0.0f, 0, 0.0f, 0.1f });
+        m.insert (m.end(), { { ParamIDs::voiceMode, 1 }, { ParamIDs::glideTime, 0.0f }, { ParamIDs::glideMode, 1 } });
+        effects (m, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, false, 0.5f, 2.0f, 0.5f, 0.15f });
+        add ("Bass", "3 VCO Bass", "Bajo analógico de tres osciladores (sierra, pulso con PWM lento y cuadrada una octava abajo): más abierto y con más movimiento que el Moog Bass, con golpe de filtro corto.", m);
     }
     {
         ParamMap m;
@@ -3376,8 +3518,8 @@ std::vector<LibraryPreset> buildSynth80sLibrary()
             { 2, 0.9f, 0.45f, 0.5f, 0.35f, 5.0f, 0.0f, 6000.0f, 900.0f }, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.6f, 2.2f, 0.6f, 0.18f });
     extraP (0, P::tune, 24);
     malletMacros();
-    mallet ("Music Box", "Caja de música: peine metálico pequeño, seco y corto, con una sala suave.",
-            { 2, 0.65f, 0.3f, 0.7f, 0.3f, 5.0f, 0.0f, 5000.0f, 500.0f }, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.45f, 1.8f, 0.55f, 0.14f });
+    mallet ("Music Box", "Caja de música: peine metálico pequeño, seco y corto, afinado (modos armónicos, sin tercera menor de campana), con una sala suave.",
+            { 0, 0.7f, 0.25f, 0.7f, 0.3f, 5.0f, 0.0f, 5000.0f, 500.0f }, { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.45f, 1.8f, 0.55f, 0.14f });
     extraP (0, P::tune, 12);
     malletMacros();
     mallet ("Kalimba", "Kalimba: láminas de metal sobre caja de madera; seca, dulce y corta.",
@@ -3712,8 +3854,8 @@ std::vector<LibraryPreset> buildKeysLibrary()
     add ("Piano", "Upright Piano", "Piano vertical: más directo, con su desafinación de pared y una sala pequeña.",
          withSpace (pianos[2].params, { { p0 (PP::pnThump), 0.3f }, { p0 (PP::pnReso), 0.35f }, { p0 (PP::pnRoom), 0.3f } }));
     // Piano al revés (idea del usuario a partir del Ravel): cada nota crece hasta el ataque y se corta al soltar.
-    add ("Piano", "Reverse Piano", "Piano al revés: la nota y su cola crecen en 1,8 s y se cortan al soltar; sala grande.",
-         withSpace (grand, { { p0 (PP::pnRevMix), 1.0f }, { p0 (PP::pnRevLen), 1.8f }, { p0 (PP::ampRelease), 90.0f },
+    add ("Piano", "Reverse Piano", "Piano al revés: mezcla del 80 % con el piano normal; la nota y su cola crecen en 0,8 s y se cortan al soltar; sala grande.",
+         withSpace (grand, { { p0 (PP::pnRevMix), 0.8f }, { p0 (PP::pnRevLen), 0.8f }, { p0 (PP::ampRelease), 90.0f },
                              { ParamIDs::reverbSize, 0.85f }, { ParamIDs::reverbDecay, 3.5f }, { ParamIDs::reverbMix, 0.3f } }));
     // Los pianos eléctricos ya cambian mucho de color con la velocidad: Amp > Velocity al 70 % deja pp→ff < 30 dB.
     {
@@ -3833,7 +3975,7 @@ int measureLoudness (const juce::File& root, double sr, int block)
     return 0;
 }
 
-int makeLibrary (const juce::File& root, double sr, int block)
+int makeLibrary (const juce::File& root, double sr, int block, const juce::File& levelIn = {})
 {
     constexpr float targetLufs = -18.0f;
     // Margen del limitador en el caso extremo (8 notas a ff con pedal). Antes 5 dB: los pianos y los golpes de orquesta quedaban hasta 6 dB
@@ -3852,26 +3994,62 @@ int makeLibrary (const juce::File& root, double sr, int block)
     auto library = buildKeysLibrary();
     for (auto& lp : buildSynth80sLibrary())
         library.push_back (lp);
-    // Presets hechos a mano (no salen del generador): se leen de la carpeta de destino y se nivelan igual que los demás.
-    for (const char* handmade : { "Pluck/RBK-Plucky" })
-        if (auto xml = juce::XmlDocument::parse (root.getChildFile (juce::String (handmade) + ".zpreset")))
-            if (auto* state = xml->getChildByName ("RK61_STATE"))
-            {
-                LibraryPreset lp;
-                lp.category = xml->getStringAttribute ("category");
-                lp.name = xml->getStringAttribute ("name");
-                for (auto* e : state->getChildIterator())
-                    lp.params.push_back ({ e->getStringAttribute ("id"), (float) e->getDoubleAttribute ("value") });
-                library.push_back (lp);
-            }
+    // Presets hechos a mano o venidos del conversor JSON (no salen del generador): cualquier .zpreset de la carpeta de destino que el
+    // generador no produzca se lee y se nivela igual que los demás, así una regeneración no los pierde ni los saca del informe.
+    {
+        std::set<juce::String> generated;
+        for (const auto& lp : library) generated.insert (lp.category + "/" + lp.name);
+        auto handFiles = root.findChildFiles (juce::File::findFiles, true, "*.zpreset");
+        std::sort (handFiles.begin(), handFiles.end(), [] (const juce::File& x, const juce::File& y) { return x.getFullPathName() < y.getFullPathName(); });
+        for (const auto& f : handFiles)
+            if (auto xml = juce::XmlDocument::parse (f))
+                if (auto* state = xml->getChildByName ("RK61_STATE"))
+                {
+                    LibraryPreset lp;
+                    lp.category = xml->getStringAttribute ("category");
+                    lp.name = xml->getStringAttribute ("name", f.getFileNameWithoutExtension());
+                    if (lp.category.isEmpty() || generated.count (lp.category + "/" + lp.name) > 0)
+                        continue;
+                    for (auto* e : state->getChildIterator())
+                        if (e->hasAttribute ("id") && e->hasAttribute ("value"))
+                            lp.params.push_back ({ e->getStringAttribute ("id"), (float) e->getDoubleAttribute ("value") });
+                    library.push_back (lp);
+                }
+    }
+    // --level <entrada> <salida>: nivela los .zpreset de otra carpeta (p. ej. los que salen del conversor JSON) con las mismas reglas
+    // y los guarda en <salida>/<categoría>/. No toca la librería ni CONTROL_CALIDAD.md.
+    if (levelIn.isDirectory())
+    {
+        library.clear();
+        for (const auto& f : levelIn.findChildFiles (juce::File::findFiles, true, "*.zpreset"))
+            if (auto xml = juce::XmlDocument::parse (f))
+                if (auto* state = xml->getChildByName ("RK61_STATE"))
+                {
+                    LibraryPreset lp;
+                    lp.category = xml->getStringAttribute ("category", "User");
+                    lp.name = xml->getStringAttribute ("name", f.getFileNameWithoutExtension());
+                    for (auto* e : state->getChildIterator())
+                        if (e->hasAttribute ("id") && e->hasAttribute ("value"))
+                            lp.params.push_back ({ e->getStringAttribute ("id"), (float) e->getDoubleAttribute ("value") });
+                    library.push_back (lp);
+                }
+    }
     // RK61_ONLY="Nombre 1,Nombre 2": solo procesa esos presets (para afinar unos pocos sin esperar a toda la librería;
     // en ese caso no se reescribe CONTROL_CALIDAD.md).
     const auto onlyNames = "," + juce::SystemStats::getEnvironmentVariable ("RK61_ONLY", {}) + ",";
-    const bool filtered = onlyNames.length() > 2;
+    const bool filtered = onlyNames.length() > 2 || levelIn.isDirectory();
     for (auto lp : library)
     {
-        if (filtered && ! onlyNames.contains ("," + lp.name + ","))
+        if (onlyNames.length() > 2 && ! onlyNames.contains ("," + lp.name + ","))
             continue;
+        std::vector<std::pair<juce::String, float>> inactiveLevels;   // --level: las capas apagadas conservan su nivel
+        if (levelIn.isDirectory())
+            for (int n = 0; n < 4; ++n)
+            {
+                bool active = true; float lv = 0.0f;
+                for (auto& [id, v] : lp.params) { if (id == ParamIDs::partial (n, ParamIDs::P::active)) active = v > 0.5f; if (id == partialLevelIds[n]) lv = v; }
+                if (! active) inactiveLevels.push_back ({ partialLevelIds[n], lv });
+            }
         // 1. Ajuste automático de volumen: mueve el nivel de todas las capas activas.
         for (int pass = 0; pass < 8; ++pass)
         {
@@ -3918,6 +4096,8 @@ int makeLibrary (const juce::File& root, double sr, int block)
             }
         }
 
+        for (auto& [lid, lv] : inactiveLevels)
+            for (auto& [id, v] : lp.params) if (id == lid) v = lv;
         // 2. Guardar.
         const auto folder = root.getChildFile (lp.category);
         folder.createDirectory();
@@ -3927,7 +4107,7 @@ int makeLibrary (const juce::File& root, double sr, int block)
             for (auto& [id, value] : lp.params)
             {
                 auto* prm = proc.getState().getParameter (id);
-                jassert (prm != nullptr);
+                if (prm == nullptr) continue;   // id desconocido: se ignora, como al cargar un preset
                 prm->setValueNotifyingHost (prm->convertTo0to1 (value));
             }
             checker.expect (proc.getPresetManager().savePreset (file), lp.category + "/" + lp.name);
@@ -4068,6 +4248,13 @@ int main (int argc, char* argv[])
             return runAudit (hasNext ? juce::File::getCurrentWorkingDirectory().getChildFile (argv[++i]) : juce::File::getCurrentWorkingDirectory(), sampleRate);
         else if (a == "--loudness" && hasNext)
             return measureLoudness (juce::File::getCurrentWorkingDirectory().getChildFile (argv[++i]), sampleRate, blockSize);
+        else if (a == "--level" && i + 2 < argc)
+        {
+            const auto in = juce::File::getCurrentWorkingDirectory().getChildFile (argv[i + 1]);
+            const auto out = juce::File::getCurrentWorkingDirectory().getChildFile (argv[i + 2]);
+            if (! in.isDirectory()) { std::cerr << "--level: la entrada debe ser una carpeta con archivos .zpreset: " << in.getFullPathName() << "\n"; return 2; }
+            return makeLibrary (out, sampleRate, blockSize, in);
+        }
         else if (a == "--make-library" && hasNext)
             return makeLibrary (juce::File::getCurrentWorkingDirectory().getChildFile (argv[++i]), sampleRate, blockSize);
         else if (a == "--make-ep-presets" && hasNext)

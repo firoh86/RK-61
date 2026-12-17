@@ -1,0 +1,137 @@
+{
+  "name": "80s Digital Choir Pad",
+  "category": "Pad",
+  "description": "Capa FM suave de ataque lento (índice bajo) con LP12, frío y limpio, + unison de sierras por el filtro Vowel en «A» como coro; mucha reverb. Base: preset de fábrica «Glass Pad / Vowel Choir». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "FM",
+      "level": -9,
+      "fm": {
+        "algorithm": "4>3 + 2>1",
+        "feedback": 0.1,
+        "key_scale": 0.3,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.9,
+            "velocity": 0.1,
+            "attack": 400,
+            "decay": 1200,
+            "sustain": 1.0,
+            "release": 1500
+          },
+          {
+            "ratio": 2,
+            "level": 0.18,
+            "velocity": 0.2,
+            "attack": 300,
+            "decay": 1500,
+            "sustain": 0.5,
+            "release": 1500
+          },
+          {
+            "ratio": 1,
+            "level": 0.5,
+            "velocity": 0.1,
+            "attack": 450,
+            "decay": 1200,
+            "sustain": 1.0,
+            "release": 1500
+          },
+          {
+            "ratio": 3,
+            "level": 0.12,
+            "velocity": 0.2,
+            "attack": 350,
+            "decay": 1500,
+            "sustain": 0.3,
+            "release": 1500
+          }
+        ]
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 4000,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.4,
+        "velocity": 0.0,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 1,
+        "sustain": 1,
+        "release": 1500,
+        "velocity": 0.4
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -15,
+      "osc": {
+        "wave": "Saw",
+        "unison": 3,
+        "detune": 12,
+        "spread": 0.85
+      },
+      "filter": {
+        "type": "Vowel",
+        "cutoff": 890,
+        "resonance": 0.35,
+        "key_track": 0.8
+      },
+      "amp": {
+        "attack": 500,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 1800,
+        "velocity": 0.3
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.25
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Timbre",
+        "amount": 1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.45
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.85,
+      "decay": 4.0,
+      "tone": 0.55,
+      "mix": 0.3
+    }
+  }
+}

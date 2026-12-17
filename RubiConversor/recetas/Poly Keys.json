@@ -1,0 +1,107 @@
+{
+  "name": "Poly Keys",
+  "category": "Pluck",
+  "description": "Sierra + pulso con envolvente de filtro rápida y algo de sostén (para que tenga cuerpo y llegue al volumen), chorus y un eco corto. Base: preset de fábrica «Pluck Synth / Bright Poly». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -8,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 500,
+        "resonance": 0.2,
+        "env_amount": 0.55,
+        "key_track": 0.6,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 280,
+        "sustain": 0.05,
+        "release": 200
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 700,
+        "sustain": 0.25,
+        "release": 250,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -12,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.4
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 500,
+        "resonance": 0.2,
+        "env_amount": 0.55,
+        "key_track": 0.6,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 280,
+        "sustain": 0.05,
+        "release": 200
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 700,
+        "sustain": 0.25,
+        "release": 250,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.5
+    },
+    "delay": {
+      "on": true,
+      "time": 375,
+      "feedback": 0.25,
+      "mix": 0.14
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.5,
+      "decay": 1.8,
+      "tone": 0.55,
+      "mix": 0.14
+    }
+  }
+}

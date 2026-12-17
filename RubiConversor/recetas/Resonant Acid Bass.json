@@ -1,0 +1,77 @@
+{
+  "name": "Resonant Acid Bass",
+  "category": "Bass",
+  "description": "Sierra con LP24 muy resonante y envolvente marcada; el glide legato hace los «slides» y el drive da la saturación ácida. Base: preset de fábrica «Acid Bass». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono",
+    "glide_time": 60
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -9,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 330,
+        "resonance": 0.82,
+        "env_amount": 0.85,
+        "key_track": 0.3,
+        "velocity": 0.45,
+        "attack": 1,
+        "decay": 170,
+        "sustain": 0.0,
+        "release": 70
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 400,
+        "sustain": 0.75,
+        "release": 70,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.2
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -0.5
+      }
+    ]
+  },
+  "fx": {
+    "drive": 0.45,
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": true,
+      "time": 280,
+      "feedback": 0.4,
+      "mix": 0.14
+    },
+    "reverb": {
+      "on": false
+    }
+  }
+}

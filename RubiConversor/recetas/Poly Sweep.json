@@ -1,0 +1,110 @@
+{
+  "name": "Poly Sweep",
+  "category": "Poly",
+  "description": "Filtro casi cerrado (350 Hz) con mucha envolvente y ataque de 1,2 s: cada acorde se abre despacio. Base: preset de fábrica «Sweep Pad / Layered Chords». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -13,
+      "pan": -0.25,
+      "osc": {
+        "wave": "Saw",
+        "unison": 2,
+        "detune": 10,
+        "spread": 0.7
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 350,
+        "resonance": 0.25,
+        "env_amount": 0.7,
+        "key_track": 0.5,
+        "velocity": 0.2,
+        "attack": 1200,
+        "decay": 3000,
+        "sustain": 0.6,
+        "release": 1200
+      },
+      "amp": {
+        "attack": 40,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 900,
+        "velocity": 0.45
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -17,
+      "fine": 7,
+      "pan": 0.25,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.42
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 350,
+        "resonance": 0.25,
+        "env_amount": 0.7,
+        "key_track": 0.5,
+        "velocity": 0.2,
+        "attack": 1200,
+        "decay": 3000,
+        "sustain": 0.6,
+        "release": 1200
+      },
+      "amp": {
+        "attack": 40,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 900,
+        "velocity": 0.45
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I",
+      "mix": 0.35
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.6,
+      "decay": 2.5,
+      "tone": 0.5,
+      "mix": 0.2
+    }
+  }
+}

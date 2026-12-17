@@ -1,0 +1,115 @@
+{
+  "name": "Mono Lead",
+  "category": "Lead",
+  "description": "Sierra y pulso mezclados como en el SH-101, LP24 brillante, glide legato corto y vibrato retardado con la rueda. Base: preset de fábrica «Square Lead». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono",
+    "glide_time": 20
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -13,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1800,
+        "resonance": 0.25,
+        "env_amount": 0.35,
+        "key_track": 0.7,
+        "velocity": 0.3,
+        "attack": 2,
+        "decay": 350,
+        "sustain": 0.5,
+        "release": 180
+      },
+      "amp": {
+        "attack": 2,
+        "decay": 300,
+        "sustain": 0.95,
+        "release": 150,
+        "velocity": 0.4
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.6,
+        "depth": 0.1,
+        "destination": "Pitch",
+        "delay": 400,
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -15,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.35
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1800,
+        "resonance": 0.25,
+        "env_amount": 0.35,
+        "key_track": 0.7,
+        "velocity": 0.3,
+        "attack": 2,
+        "decay": 350,
+        "sustain": 0.5,
+        "release": 180
+      },
+      "amp": {
+        "attack": 2,
+        "decay": 300,
+        "sustain": 0.95,
+        "release": 150,
+        "velocity": 0.4
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.6,
+        "depth": 0.1,
+        "destination": "Pitch",
+        "delay": 400,
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": true,
+      "time": 375,
+      "feedback": 0.3,
+      "mix": 0.16
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.4,
+      "decay": 1.4,
+      "tone": 0.55,
+      "mix": 0.1
+    }
+  }
+}

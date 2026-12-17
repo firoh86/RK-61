@@ -5,7 +5,7 @@ Sintetizador **standalone + VST3** para **Windows x64**, hecho en C++20 con **JU
 - **4 parciales** por sonido, cada uno con uno de los **7 motores**: Analog, Piano, FM, E.Piano, String, Modal y Organ.
 - Filtros LP24, LP12, HP, BP, Notch y Vowel; dos LFO, matriz de modulación, 2 macros y MIDI Learn.
 - Efectos de master: Drive, Leslie, Chorus/Phaser/Flanger, Delay, Reverb y EQ, más un limitador de seguridad.
-- **98 presets de fábrica** nivelados a −18 LUFS, teclado en pantalla y pantalla completa.
+- **157 presets de fábrica** nivelados a −18 LUFS, teclado en pantalla y pantalla completa.
 
 **Guía de uso (web):** https://firoh86.github.io/#/sonido/rk-61/guia
 

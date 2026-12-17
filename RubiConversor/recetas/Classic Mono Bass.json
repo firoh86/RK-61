@@ -1,0 +1,144 @@
+{
+  "name": "Classic Mono Bass",
+  "category": "Bass",
+  "description": "Tres osciladores como el Model D: sierra, cuadrada una octava abajo y sierra desafinada; LP24 con pegada y un toque de drive. Base: preset de fábrica «Moog Bass». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono",
+    "glide_time": 25
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -14,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 260,
+        "resonance": 0.3,
+        "env_amount": 0.5,
+        "key_track": 0.3,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 300,
+        "sustain": 0.3,
+        "release": 130
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 600,
+        "sustain": 0.9,
+        "release": 110,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.12
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -13,
+      "tune": -12,
+      "osc": {
+        "wave": "Square"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 280,
+        "resonance": 0.3,
+        "env_amount": 0.45,
+        "key_track": 0.3,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 300,
+        "sustain": 0.3,
+        "release": 130
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 600,
+        "sustain": 0.9,
+        "release": 110,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.12
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -17,
+      "fine": 7,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 260,
+        "resonance": 0.3,
+        "env_amount": 0.5,
+        "key_track": 0.3,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 300,
+        "sustain": 0.3,
+        "release": 130
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 600,
+        "sustain": 0.9,
+        "release": 110,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.12
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "drive": 0.15,
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": false
+    }
+  }
+}

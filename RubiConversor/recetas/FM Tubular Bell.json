@@ -1,0 +1,97 @@
+{
+  "name": "FM Tubular Bell",
+  "category": "Mallet",
+  "description": "Campana FM con razones inarmónicas (1:3,5 y 2,75:7,75) y caídas largas; el operador 4 aporta el golpe metálico. Base: preset de fábrica «Crystal Bell / Tubular Bell». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "FM",
+      "level": -4,
+      "fm": {
+        "algorithm": "4>3 + 2>1",
+        "feedback": 0.0,
+        "key_scale": 0.25,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.95,
+            "velocity": 0.3,
+            "attack": 1,
+            "decay": 5000,
+            "sustain": 0.0,
+            "release": 1500
+          },
+          {
+            "ratio": 3.5,
+            "level": 0.45,
+            "velocity": 0.6,
+            "attack": 1,
+            "decay": 3500,
+            "sustain": 0.0,
+            "release": 1500
+          },
+          {
+            "ratio": 2.75,
+            "level": 0.6,
+            "velocity": 0.3,
+            "attack": 1,
+            "decay": 4000,
+            "sustain": 0.0,
+            "release": 1500
+          },
+          {
+            "ratio": 7.75,
+            "level": 0.3,
+            "velocity": 0.7,
+            "attack": 1,
+            "decay": 900,
+            "sustain": 0.0,
+            "release": 500
+          }
+        ]
+      },
+      "filter": {
+        "cutoff": 20000,
+        "resonance": 0,
+        "key_track": 0
+      },
+      "amp": {
+        "attack": 1,
+        "sustain": 1,
+        "release": 1500,
+        "velocity": 0.4
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Timbre",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.8,
+      "decay": 3.5,
+      "tone": 0.5,
+      "mix": 0.24
+    }
+  }
+}

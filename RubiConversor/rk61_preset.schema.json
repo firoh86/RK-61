@@ -1,0 +1,1178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rk61_preset.schema.json",
+  "title": "Rubikeys RK-61 — preset en JSON legible",
+  "description": "Todo es opcional salvo 'name': lo que falte toma el valor por defecto del plugin (preset Init). Unidades reales: dB, ms, Hz, s, cents; los porcentajes van de 0 a 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre del preset (y del archivo)"
+    },
+    "category": {
+      "type": "string",
+      "description": "Categoría del banco de fábrica: Piano, E.Piano, Organ, Keys, Pad, Strings, Brass, Hits, Poly, Lead, Pluck, Bass, Mallet. En la carpeta del usuario el plugin la muestra como 'User'"
+    },
+    "description": {
+      "type": "string",
+      "description": "Libre; no se guarda en el .zpreset"
+    },
+    "notes": {
+      "description": "Libre; no se guarda en el .zpreset"
+    },
+    "global": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "master_gain": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 12,
+          "default": 0,
+          "description": "Volumen general (después, limitador a -0,3 dBFS) [dB] · paso 0.1"
+        },
+        "velocity_curve": {
+          "description": "Curva de velocidad: Soft x^0,6 · Normal x · Hard x^1,7 · también vale el índice 0..2",
+          "default": "Normal",
+          "anyOf": [
+            {
+              "enum": [
+                "Soft",
+                "Normal",
+                "Hard"
+              ]
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          ]
+        },
+        "pitch_bend_range": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 2,
+          "description": "Rango del pitch bend [st]"
+        },
+        "voice_mode": {
+          "description": "Polifónico (32 voces) o monofónico · también vale el índice 0..1",
+          "default": "Poly",
+          "anyOf": [
+            {
+              "enum": [
+                "Poly",
+                "Mono"
+              ]
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "glide_time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000,
+          "default": 0,
+          "description": "Portamento; 0 = sin glide [ms]"
+        },
+        "glide_mode": {
+          "description": "Legato: solo con otra tecla pulsada · también vale el índice 0..1",
+          "default": "Legato",
+          "anyOf": [
+            {
+              "enum": [
+                "Always",
+                "Legato"
+              ]
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        }
+      }
+    },
+    "partials": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Hasta 4 capas (parciales) que suenan a la vez",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "Capa encendida. Si se omite en una capa escrita, vale true"
+          },
+          "level": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 6,
+            "default": 0,
+            "description": "Nivel de la capa [dB] · paso 0.1"
+          },
+          "pan": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "default": 0,
+            "description": "Panorama (-1 izquierda, 1 derecha) [-1..1] · paso 0.01"
+          },
+          "tune": {
+            "type": "integer",
+            "minimum": -24,
+            "maximum": 24,
+            "default": 0,
+            "description": "Transposición [st]"
+          },
+          "fine": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "default": 0,
+            "description": "Afinación fina [ct] · paso 0.1"
+          },
+          "engine": {
+            "description": "Motor de la capa · también vale el índice 0..6",
+            "default": "Analog",
+            "anyOf": [
+              {
+                "enum": [
+                  "Analog",
+                  "Piano",
+                  "FM",
+                  "E.Piano",
+                  "String",
+                  "Modal",
+                  "Organ"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
+            ]
+          },
+          "osc": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "wave": {
+                "description": "Forma de onda · también vale el índice 0..7",
+                "default": "Saw",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Saw",
+                      "Square",
+                      "Triangle",
+                      "Sine",
+                      "Noise",
+                      "PD Saw",
+                      "PD Pulse",
+                      "PD Reso"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  }
+                ]
+              },
+              "pulse_width": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 0.95,
+                "default": 0.5,
+                "description": "Ancho de pulso (Square) o cantidad de distorsión de fase (PD) [0.05..0.95]"
+              },
+              "unison": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7,
+                "default": 1,
+                "description": "Osciladores apilados [voces]"
+              },
+              "detune": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "default": 15,
+                "description": "Desafinación del unison [ct]"
+              },
+              "spread": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "Reparto estéreo del unison [0..1]"
+              },
+              "sync": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 36,
+                "default": 0,
+                "description": "Hard sync: esclavo N semitonos por encima; 0 = off [st] · paso 0.01"
+              }
+            }
+          },
+          "filter": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "description": "Tipo de filtro · también vale el índice 0..5",
+                "default": "LP24",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "LP24",
+                      "LP12",
+                      "HP",
+                      "BP",
+                      "Notch",
+                      "Vowel"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                ]
+              },
+              "cutoff": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 20000,
+                "default": 8000,
+                "description": "Frecuencia de corte (en Vowel elige la vocal) [Hz]"
+              },
+              "resonance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.15,
+                "description": "Resonancia [0..1]"
+              },
+              "env_amount": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1,
+                "default": 0,
+                "description": "Envolvente de filtro (±7 octavas) [-1..1]"
+              },
+              "key_track": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "Seguimiento de teclado (1 = sigue la nota) [0..1]"
+              },
+              "velocity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Velocidad -> corte (hasta +4 octavas) [0..1]"
+              },
+              "attack": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 10000,
+                "default": 5,
+                "description": "Ataque de la envolvente de filtro [ms]"
+              },
+              "decay": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20000,
+                "default": 600,
+                "description": "Caída de la envolvente de filtro [ms]"
+              },
+              "sustain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Sostenido de la envolvente de filtro [0..1]"
+              },
+              "release": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20000,
+                "default": 400,
+                "description": "Relajación de la envolvente de filtro [ms]"
+              }
+            }
+          },
+          "amp": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "attack": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 10000,
+                "default": 2,
+                "description": "Ataque [ms]"
+              },
+              "decay": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20000,
+                "default": 800,
+                "description": "Caída [ms]"
+              },
+              "sustain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.6,
+                "description": "Sostenido [0..1]"
+              },
+              "release": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20000,
+                "default": 350,
+                "description": "Relajación [ms]"
+              },
+              "velocity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 1,
+                "description": "Velocidad -> nivel (1 = 30 dB de pp a ff; 0 = sin dinámica) [0..1]"
+              }
+            }
+          },
+          "lfo": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "wave": {
+                "description": "Forma del LFO · también vale el índice 0..4",
+                "default": "Sine",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Sine",
+                      "Triangle",
+                      "Saw",
+                      "Square",
+                      "S&H"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                ]
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 20,
+                "default": 5,
+                "description": "Velocidad [Hz]"
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Profundidad (escala según destino) [0..1]"
+              },
+              "destination": {
+                "description": "Destino · también vale el índice 0..4",
+                "default": "Pitch",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Pitch",
+                      "Cutoff",
+                      "PWM",
+                      "Pan",
+                      "Amp"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                ]
+              },
+              "delay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000,
+                "default": 0,
+                "description": "Retardo de entrada [ms]"
+              },
+              "wheel": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Rueda de modulación -> profundidad [0..1]"
+              }
+            }
+          },
+          "piano": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hardness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "Dureza del martillo (más = más brillante) [0..1]"
+              },
+              "decay": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "description": "Escala de los tiempos de caída [x]"
+              },
+              "detune": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6,
+                "default": 1.2,
+                "description": "Desafinación entre cuerdas (batidos) [ct] · paso 0.01"
+              },
+              "inharmonicity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "default": 1,
+                "description": "Inarmonicidad; <=1 cola, >=1,6 vertical [x] · paso 0.01"
+              },
+              "hammer_noise": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.4,
+                "description": "Ruido de martillo y golpe grave [0..1]"
+              },
+              "body": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.4,
+                "description": "Cuerpo: más grave cálido, menos agudo [0..1]"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.4,
+                "description": "Anchura estéreo [0..1]"
+              },
+              "resonance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Resonancia por simpatía (48 cuerdas) [0..1]"
+              },
+              "room": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Reflexiones tempranas de la sala [0..1]"
+              },
+              "reverse_mix": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Mezcla con la nota al revés [0..1]"
+              },
+              "reverse_length": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 3.5,
+                "default": 1.5,
+                "description": "Cuánto tarda en crecer la nota al revés [s] · paso 0.01"
+              }
+            }
+          },
+          "epiano": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "description": "Tine (Rhodes) o Reed (Wurlitzer) · también vale el índice 0..1",
+                "default": "Tine",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Tine",
+                      "Reed"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "bell": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.4,
+                "description": "Ding del ataque y golpe de martillo [0..1]"
+              },
+              "bark": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.35,
+                "description": "Saturación de la pastilla al tocar fuerte [0..1]"
+              },
+              "tone": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "Voicing de la pastilla [0..1]"
+              },
+              "decay": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "description": "Escala de los tiempos de caída [x]"
+              },
+              "tremolo_rate": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10,
+                "default": 4.5,
+                "description": "Velocidad del trémolo [Hz] · paso 0.01"
+              },
+              "tremolo_depth": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Profundidad del trémolo (Tine = paneo, Reed = amplitud) [0..1]"
+              }
+            }
+          },
+          "string": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "pick": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "Dedo blando <-> púa dura [0..1]"
+              },
+              "position": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.25,
+                "description": "Punto de pulsación: puente <-> centro [0..1]"
+              },
+              "damping": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.4,
+                "description": "Pérdida de agudos por vuelta [0..1]"
+              },
+              "decay": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "description": "Escala del tiempo de caída [x]"
+              },
+              "stiffness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.2,
+                "description": "Rigidez (inarmonicidad de cuerda gruesa) [0..1]"
+              },
+              "noise": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.3,
+                "description": "Golpe del dedo o la púa [0..1]"
+              }
+            }
+          },
+          "modal": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "description": "Tipo de resonador · también vale el índice 0..2",
+                "default": "Vibraphone",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Vibraphone",
+                      "Marimba",
+                      "Bell"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                ]
+              },
+              "hardness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "Baqueta blanda <-> dura [0..1]"
+              },
+              "decay": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "description": "Escala del tiempo de caída [x]"
+              },
+              "damping": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.3,
+                "description": "Los modos altos se apagan antes [0..1]"
+              },
+              "position": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.3,
+                "description": "Punto de golpe: centro <-> borde [0..1]"
+              },
+              "motor_rate": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10,
+                "default": 5,
+                "description": "Velocidad del motor (trémolo) [Hz] · paso 0.01"
+              },
+              "motor_depth": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Profundidad del motor [0..1]"
+              }
+            }
+          },
+          "organ": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "percussion": {
+                "description": "Percusión (disparo único) · también vale el índice 0..2",
+                "default": "Off",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Off",
+                      "2nd",
+                      "3rd"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                ]
+              },
+              "percussion_fast": {
+                "type": "boolean",
+                "default": true,
+                "description": "Caída rápida (0,2 s) o lenta (1 s)"
+              },
+              "click": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.4,
+                "description": "Clic de los contactos [0..1]"
+              },
+              "vibrato": {
+                "description": "Escáner de vibrato/chorus · también vale el índice 0..6",
+                "default": "Off",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Off",
+                      "V1",
+                      "V2",
+                      "V3",
+                      "C1",
+                      "C2",
+                      "C3"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  }
+                ]
+              },
+              "drawbars": {
+                "type": "array",
+                "minItems": 9,
+                "maxItems": 9,
+                "description": "Drawbars 16' 5 1/3' 8' 4' 2 2/3' 2' 1 3/5' 1 1/3' 1' (0..8, cada paso -3 dB)",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8
+                }
+              }
+            },
+            "description": "Solo con engine = Organ"
+          },
+          "fm": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "algorithm": {
+                "description": "Algoritmo (> = modula a) · también vale el índice 0..4",
+                "default": "4>3 + 2>1",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "4>3>2>1",
+                      "4>3 + 2>1",
+                      "(4>3, 2)>1",
+                      "4, 3, 2>1",
+                      "4>3 + 2 + 1"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                ]
+              },
+              "feedback": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Realimentación del operador 4 [0..1]"
+              },
+              "key_scale": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "Menos índice en agudos [0..1]"
+              },
+              "operators": {
+                "type": "array",
+                "maxItems": 4,
+                "description": "Operadores 1..4",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ratio": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 16,
+                      "default": 1,
+                      "description": "Razón de frecuencia [x] · paso 0.25"
+                    },
+                    "level": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "default": 0.8,
+                      "description": "Portadora: volumen · modulador: índice [0..1]"
+                    },
+                    "velocity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "default": 0.5,
+                      "description": "Sensibilidad a la velocidad [0..1]"
+                    },
+                    "attack": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 10000,
+                      "default": 1,
+                      "description": "Ataque [ms]"
+                    },
+                    "decay": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20000,
+                      "default": 800,
+                      "description": "Caída [ms]"
+                    },
+                    "sustain": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "default": 0.4,
+                      "description": "Sostenido [0..1]"
+                    },
+                    "release": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20000,
+                      "default": 300,
+                      "description": "Relajación [ms]"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Solo con engine = FM"
+          }
+        }
+      }
+    },
+    "modulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "macro_1": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0,
+          "description": "Macro 1 (solo fuente de la matriz) [0..1]"
+        },
+        "macro_2": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0,
+          "description": "Macro 2 (solo fuente de la matriz) [0..1]"
+        },
+        "matrix": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Matriz global de 4 ranuras (se aplica a las 4 capas)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "description": "Fuente · también vale el índice 0..7",
+                "default": "Off",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Off",
+                      "Velocity",
+                      "Key",
+                      "LFO",
+                      "Filter Env",
+                      "Macro 1",
+                      "Macro 2",
+                      "Mod Wheel"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  }
+                ]
+              },
+              "destination": {
+                "description": "Destino · también vale el índice 0..6",
+                "default": "Cutoff",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Cutoff",
+                      "Pitch",
+                      "Level",
+                      "Pan",
+                      "PWM",
+                      "Timbre",
+                      "Sync"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  }
+                ]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1,
+                "default": 0,
+                "description": "Cantidad (±1 = Cutoff ±4 oct · Pitch ±12 st · Level ±24 dB · Pan ±1 · PWM ±0,45) [-1..1]"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fx": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "drive": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0,
+          "description": "Saturación del master (0 = apagado) [0..1]"
+        },
+        "leslie": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "type": "boolean",
+              "default": false,
+              "description": "Altavoz giratorio"
+            },
+            "speed": {
+              "description": "Velocidad (Wheel = rueda) · también vale el índice 0..2",
+              "default": "Wheel",
+              "anyOf": [
+                {
+                  "enum": [
+                    "Slow",
+                    "Fast",
+                    "Wheel"
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              ]
+            },
+            "drive": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.2,
+              "description": "Previo de válvulas [0..1]"
+            },
+            "mix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 1,
+              "description": "Mezcla [0..1]"
+            }
+          }
+        },
+        "chorus": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "type": "boolean",
+              "default": false,
+              "description": "Chorus / Phaser / Flanger"
+            },
+            "mode": {
+              "description": "Modo · también vale el índice 0..4",
+              "default": "Chorus I",
+              "anyOf": [
+                {
+                  "enum": [
+                    "Chorus I",
+                    "Chorus II",
+                    "Chorus I+II",
+                    "Phaser",
+                    "Flanger"
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              ]
+            },
+            "mix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.5,
+              "description": "Mezcla [0..1]"
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 8,
+              "default": 0.4,
+              "description": "Velocidad (solo Phaser y Flanger) [Hz]"
+            },
+            "feedback": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.9,
+              "default": 0.5,
+              "description": "Realimentación (solo Phaser y Flanger) [0..0.9]"
+            }
+          }
+        },
+        "delay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "type": "boolean",
+              "default": false,
+              "description": "Eco"
+            },
+            "time": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 2000,
+              "default": 375,
+              "description": "Tiempo [ms]"
+            },
+            "feedback": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.95,
+              "default": 0.35,
+              "description": "Realimentación [0..0.95]"
+            },
+            "mix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.25,
+              "description": "Mezcla (aditiva) [0..1]"
+            }
+          }
+        },
+        "reverb": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "type": "boolean",
+              "default": false,
+              "description": "Reverberación"
+            },
+            "size": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.5,
+              "description": "Tamaño [0..1]"
+            },
+            "decay": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 10,
+              "default": 2,
+              "description": "RT60 [s]"
+            },
+            "tone": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.6,
+              "description": "Oscura (1,5 kHz) <-> brillante (16 kHz) [0..1]"
+            },
+            "mix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.2,
+              "description": "Mezcla (aditiva) [0..1]"
+            }
+          }
+        },
+        "eq": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12,
+              "default": 0,
+              "description": "Estantería 120 Hz [dB] · paso 0.1"
+            },
+            "mid": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12,
+              "default": 0,
+              "description": "Campana 1 kHz [dB] · paso 0.1"
+            },
+            "high": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12,
+              "default": 0,
+              "description": "Estantería 8 kHz [dB] · paso 0.1"
+            }
+          }
+        }
+      },
+      "description": "Cadena: Drive > Leslie > Chorus > Delay > Reverb > EQ > Master Gain > limitador"
+    },
+    "raw": {
+      "type": "object",
+      "description": "Sobrescribe parámetros por su id del plugin (p. ej. p1_flt_cutoff)",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "boolean",
+          "string"
+        ]
+      }
+    }
+  }
+}

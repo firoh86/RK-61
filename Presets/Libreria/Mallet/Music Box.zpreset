@@ -97,7 +97,7 @@
     <PARAM id="p1_fm_alg" value="1.0"/>
     <PARAM id="p1_fm_fb" value="0.0"/>
     <PARAM id="p1_fm_key" value="0.0"/>
-    <PARAM id="p1_level" value="2.100002288818359"/>
+    <PARAM id="p1_level" value="-0.2000007629394531"/>
     <PARAM id="p1_lfo_delay" value="0.0"/>
     <PARAM id="p1_lfo_depth" value="0.0"/>
     <PARAM id="p1_lfo_dest" value="0.0"/>
@@ -105,12 +105,12 @@
     <PARAM id="p1_lfo_wave" value="0.0"/>
     <PARAM id="p1_lfo_wheel" value="0.0"/>
     <PARAM id="p1_md_damp" value="0.7000000476837158"/>
-    <PARAM id="p1_md_decay" value="0.300000011920929"/>
-    <PARAM id="p1_md_hard" value="0.6500000357627869"/>
+    <PARAM id="p1_md_decay" value="0.25"/>
+    <PARAM id="p1_md_hard" value="0.7000000476837158"/>
     <PARAM id="p1_md_mot_depth" value="0.0"/>
     <PARAM id="p1_md_mot_rate" value="5.0"/>
     <PARAM id="p1_md_pos" value="0.300000011920929"/>
-    <PARAM id="p1_md_type" value="2.0"/>
+    <PARAM id="p1_md_type" value="0.0"/>
     <PARAM id="p1_mode" value="5.0"/>
     <PARAM id="p1_og_click" value="0.4000000059604645"/>
     <PARAM id="p1_og_db1" value="8.0"/>

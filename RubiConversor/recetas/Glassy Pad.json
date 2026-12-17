@@ -1,0 +1,111 @@
+{
+  "name": "Glassy Pad",
+  "category": "Pad",
+  "description": "PD Pulse con unison y PWM muy lento + PD Saw una octava arriba; filtro abierto y sin resonancia: frío y nítido. Base: preset de fábrica «Evolving PD Pad». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -10,
+      "osc": {
+        "wave": "PD Pulse",
+        "pulse_width": 0.25,
+        "unison": 3,
+        "detune": 10,
+        "spread": 0.8
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 3000,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.5,
+        "velocity": 0.1,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 400,
+        "decay": 1500,
+        "sustain": 0.85,
+        "release": 1800,
+        "velocity": 0.3
+      },
+      "lfo": {
+        "wave": "Triangle",
+        "rate": 0.3,
+        "depth": 0.4,
+        "destination": "PWM",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -20,
+      "tune": 12,
+      "osc": {
+        "wave": "PD Saw",
+        "pulse_width": 0.2
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 4000,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.5,
+        "velocity": 0.1,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 450,
+        "decay": 1500,
+        "sustain": 0.85,
+        "release": 1800,
+        "velocity": 0.3
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I",
+      "mix": 0.35
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.75,
+      "decay": 3.5,
+      "tone": 0.55,
+      "mix": 0.26
+    }
+  }
+}

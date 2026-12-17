@@ -1,0 +1,108 @@
+{
+  "name": "Poly Stab",
+  "category": "Poly",
+  "description": "Unison de 3 sierras + capa una octava arriba, filtro que se cierra rápido tras el golpe: acorde gordo y abierto. Base: preset de fábrica «Layered Chords / Bright Poly». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -12,
+      "osc": {
+        "wave": "Saw",
+        "unison": 3,
+        "detune": 12,
+        "spread": 0.8
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1400,
+        "resonance": 0.15,
+        "env_amount": 0.45,
+        "key_track": 0.5,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 350,
+        "sustain": 0.35,
+        "release": 250
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 500,
+        "sustain": 0.7,
+        "release": 250,
+        "velocity": 0.55
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -20,
+      "tune": 12,
+      "fine": -6,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 2000,
+        "resonance": 0.1,
+        "env_amount": 0.35,
+        "key_track": 0.5,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 350,
+        "sustain": 0.35,
+        "release": 250
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 500,
+        "sustain": 0.7,
+        "release": 250,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -0.5
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.4
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.5,
+      "decay": 1.6,
+      "tone": 0.5,
+      "mix": 0.14
+    }
+  }
+}

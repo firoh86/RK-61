@@ -4,8 +4,38 @@ Resumen por etapas, la más reciente arriba. El detalle de cada decisión está 
 
 ---
 
+## 2026-12-17 — Categoría en el visor (D-090)
+- El visor azul muestra `Categoría · 01-Nombre`; los menús siguen con `01-Nombre`.
+
+## 2026-12-17 — Visor de presets más ancho (D-089)
+- El bloque de presets de la barra superior usa todo el hueco libre; el visor azul gana unos 100 px sin mover el resto de la barra.
+
+## 2026-12-17 — Music Box afinado (D-088)
+- Music Box pasa del tipo Bell (hum y tercera menor de campana) al tipo Vibraphone, de modos armónicos: deja de sonar desafinado. Nivelado a −18 LUFS.
+
+## 2026-12-17 — Reverse Piano más suave (D-087)
+- Reverse Piano por defecto al 80 % y 0,8 s (antes 100 % y 1,8 s), nivelado a −18 LUFS. Gasta más CPU porque suenan el piano normal y el invertido a la vez.
+
+## 2026-12-17 — Número delante del preset (D-086)
+- El visor azul y los menús muestran `01-Nombre`, la posición en su categoría, para llevar la cuenta al escuchar y podar.
+
+## 2026-12-17 — Rueda del GO:KEYS (D-085)
+- Los giros rápidos de la rueda que llegaban agrupados se tomaban por un botón de categoría y saltaban de categoría; ahora cuentan como pasos de la rueda (hasta ±4). Por probar con el teclado.
+
+## 2026-12-17 — Nombres descriptivos en las recetas (D-084)
+- Los 42 presets de D-083 con nombre de marca pasan a nombres descriptivos (Juno Warm Pad → Warm Analog Pad, Minimoog Fat Lead → Thick Mono Lead, DX7 FM Harp → FM Harp…). Mismo sonido y mismo nivel; la tabla de equivalencias está en D-084. Siguen en su categoría: 157 presets.
+
+## 2026-12-17 — 49 recetas clásicas a la librería (D-083)
+- Entran 49 presets venidos del conversor JSON (46 recetas de dos tandas más los tres de prueba): bajos, metales, pads, cuerdas, leads, campanas y E.Pianos de estilo clásico: **157 presets**. Todos nivelados con `--level` (−17,9 a −19,0 LUFS). Seis recetas con Macro 2 inerte se retocaron en el JSON. El generador (`--make-library`) reconoce ahora cualquier `.zpreset` que no genere él y lo mantiene en el informe.
+
+## 2026-12-17 — Conversor JSON y herramienta `--level`
+- Carpeta `rubiconversor/` (guía, conversor `rk61_preset.py`, esquema JSON): los JSON que escribe una IA pasan a `.zpreset`. Nueva orden `rk61_render --level <entrada> <salida>`: nivela a −18 LUFS cualquier carpeta de `.zpreset` con las mismas reglas que la librería (limitador incluido) y la guarda en `<salida>/<categoría>/`, sin tocar la librería. Probado con tres presets de ejemplo.
+
+## 2026-12-17 — Estilo Moog y mezclas de motores (D-081)
+- 8 presets nuevos para escuchar y podar: **Funk Bass**, **Taurus Bass**, **Moog Brass**, **Fat Solo Lead**, **Moog Pluck**, **Moog Flute** (estilo Moog, solo con el motor Analog) y dos mezclas de motores propias del RK-61: **Piano Bloom** (Piano + pad + campana) y **Wood Organ** (Organ + marimba): 108 presets. Pendientes de oír; los que no gusten se quitan.
+
 ## 2026-12-17 — Estilo del Organ 2 de los 90 (D-080)
-- Preset nuevo **House Organ** (Organ), el órgano hueco de los stabs del house, con el motor Organ y sin Leslie: 98 presets. Nivelado a −18 LUFS. Se añade `Tools/Installer/RK61.iss` (Inno Setup) para generar el instalador.
+- Presets nuevos: **House Organ** (Organ, hueco, sin Leslie), **3 VCO Bass** (Bass, tres osciladores con PWM) y **Synth Comp** (Poly, acompañamiento analógico tipo Prophet-5): 100 presets. Nivelado a −18 LUFS. Se añade `Tools/Installer/RK61.iss` (Inno Setup) para generar el instalador.
 
 ## 2026-12-17 — Repositorio y licencia (D-079)
 - VST3 probado en FL Studio y capturas de la guía completas. Se añaden `LICENSE` (AGPLv3), `CHANGELOG.md`, un `README.md` nuevo y un `.gitignore` más completo; se quita `limpiar_restos.bat` de la documentación.

@@ -1,0 +1,81 @@
+{
+  "name": "Sci-Fi Sample Hold",
+  "category": "Hits",
+  "description": "Pulso cuadrado con filtro muy resonante y LFO Sample & Hold a 8 Hz sobre el corte: la secuencia aleatoria clásica. Para la versión de tono aleatorio, cambia lfo.destination a Pitch y baja depth a 0,3. La rueda abre el filtro. Base: preset de fábrica «Acid Bass». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -8,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.5
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 600,
+        "resonance": 0.7,
+        "env_amount": 0.2,
+        "key_track": 0.5,
+        "velocity": 0.2,
+        "attack": 1,
+        "decay": 400,
+        "sustain": 0.3,
+        "release": 300
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 400,
+        "sustain": 0.6,
+        "release": 300,
+        "velocity": 0.4
+      },
+      "lfo": {
+        "wave": "S&H",
+        "rate": 8.0,
+        "depth": 0.55,
+        "destination": "Cutoff",
+        "wheel": 0.0
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      },
+      {
+        "source": "Mod Wheel",
+        "destination": "Cutoff",
+        "amount": 0.3
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": true,
+      "time": 375,
+      "feedback": 0.45,
+      "mix": 0.25
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.6,
+      "decay": 2.4,
+      "tone": 0.55,
+      "mix": 0.2
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Resonant Pluck",
+  "category": "Pluck",
+  "description": "Onda PD Reso: la envolvente de filtro (sin mover el filtro) barre la resonancia digital en cada nota. Algo de sostén para que tenga cuerpo. Base: preset de fábrica «PD Pluck». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": 0,
+      "osc": {
+        "wave": "PD Reso",
+        "pulse_width": 0.5,
+        "unison": 2,
+        "detune": 6,
+        "spread": 0.6
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 2500,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.6,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 400,
+        "sustain": 0.0,
+        "release": 250
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 900,
+        "sustain": 0.1,
+        "release": 250,
+        "velocity": 0.6
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.2
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      },
+      {
+        "source": "Filter Env",
+        "destination": "PWM",
+        "amount": 1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus II",
+      "mix": 0.4
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.6,
+      "decay": 2.4,
+      "tone": 0.55,
+      "mix": 0.2
+    }
+  }
+}

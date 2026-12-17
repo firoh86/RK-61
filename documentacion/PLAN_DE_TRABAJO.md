@@ -32,14 +32,14 @@ Cada fase termina con algo que compila y se puede tocar. Claude compila y prueba
 | 5 | Piano acústico modelado (Grand, Felt, Upright) | ☑ validada (Felt favorito) |
 | 6 | Motor FM de 4 operadores | ☑ validada |
 | 7 | Pianos eléctricos Tine y Reed | ☑ validada |
-| 8 | Librería de synths 80s (+ clásicos, Hits, FM, ataque + cuerpo: D-065, D-070, D-071) | ☑ hecha · 98 presets a −18 LUFS (D-078) · pendiente de oír |
+| 8 | Librería de synths 80s (+ clásicos, Hits, FM, ataque + cuerpo: D-065, D-070, D-071) | ☑ hecha · 157 presets a −18 LUFS (D-078) · pendiente de oír |
 | 9 | Bajos + motor String | ☑ hecha · pendiente de probar |
 | Auditoría 1 | Parte automática | ☑ sin hallazgos Altos; manual pendiente |
 | 10 | Plucks (String) | ☑ hecha · pendiente de probar |
 | 11 | Motor Modal (vibráfono, marimba, campana) | ☑ hecha · pendiente de probar |
 | 11b | Órgano, Leslie, Clavinet, Clave | ☑ hecha · pendiente de probar |
 | Extras | Filtros BP/Notch/Vowel, Phaser/Flanger, sync, drift, feedback FM, Drive, ondas PD (D-066…D-073) | ☑ hechas |
-| 12 | Pulido y validación | ◐ en curso (D-074 y D-075: 98 presets; volúmenes a −18 LUFS, D-078) |
+| 12 | Pulido y validación | ◐ en curso (D-074 y D-075: 157 presets; volúmenes a −18 LUFS, D-078) |
 
 ### Fase 12 — estado
 - ☑ Piano de cola grande + Reverse (D-061), Reed rehecho (D-062, aprobado), Grand/Upright más reales (D-063), órgano más suave (D-064), banco inmutable + USER (D-057), guardar en `%APPDATA%` (D-060), master hasta +12 dB, pantalla completa, teclado en pantalla, 16:9 (D-070).

@@ -1,0 +1,113 @@
+{
+  "name": "Phase Bass",
+  "category": "Bass",
+  "description": "Onda PD Saw cuya distorsión barre la envolvente (Filter Env > PWM), con un seno una octava abajo de cuerpo: ataque filoso y redondo a la vez. Base: preset de fábrica «PD Bass». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono"
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -7,
+      "osc": {
+        "wave": "PD Saw",
+        "pulse_width": 0.15
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 2000,
+        "resonance": 0.1,
+        "env_amount": 0.0,
+        "key_track": 0.5,
+        "velocity": 0.2,
+        "attack": 1,
+        "decay": 250,
+        "sustain": 0.2,
+        "release": 100
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 400,
+        "sustain": 0.7,
+        "release": 90,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.2
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -11,
+      "tune": -12,
+      "osc": {
+        "wave": "Sine"
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 20000,
+        "resonance": 0,
+        "key_track": 0,
+        "attack": 1,
+        "decay": 250,
+        "sustain": 0.2,
+        "release": 100
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 400,
+        "sustain": 0.7,
+        "release": 90,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.2
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      },
+      {
+        "source": "Filter Env",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I",
+      "mix": 0.2
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": false
+    }
+  }
+}

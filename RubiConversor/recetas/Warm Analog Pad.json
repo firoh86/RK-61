@@ -1,0 +1,138 @@
+{
+  "name": "Warm Analog Pad",
+  "category": "Pad",
+  "description": "Sierra + pulso con PWM lento + sub una octava abajo, como el mezclador del Juno; filtro LP24 que se abre despacio y chorus I+II. Base: preset de fábrica «Juno Pad». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -12,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1600,
+        "resonance": 0.15,
+        "env_amount": 0.2,
+        "key_track": 0.6,
+        "velocity": 0.15,
+        "attack": 400,
+        "decay": 1500,
+        "sustain": 0.6,
+        "release": 1200
+      },
+      "amp": {
+        "attack": 450,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 1200,
+        "velocity": 0.35
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -16,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.45
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1600,
+        "resonance": 0.15,
+        "env_amount": 0.2,
+        "key_track": 0.6,
+        "velocity": 0.15,
+        "attack": 400,
+        "decay": 1500,
+        "sustain": 0.6,
+        "release": 1200
+      },
+      "amp": {
+        "attack": 450,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 1200,
+        "velocity": 0.35
+      },
+      "lfo": {
+        "wave": "Triangle",
+        "rate": 0.6,
+        "depth": 0.3,
+        "destination": "PWM",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -22,
+      "tune": -12,
+      "osc": {
+        "wave": "Square"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1200,
+        "resonance": 0.1,
+        "env_amount": 0.15,
+        "key_track": 0.6,
+        "velocity": 0.1,
+        "attack": 400,
+        "decay": 1500,
+        "sustain": 0.6,
+        "release": 1200
+      },
+      "amp": {
+        "attack": 450,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 1200,
+        "velocity": 0.35
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.65
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.6,
+      "decay": 2.6,
+      "tone": 0.55,
+      "mix": 0.2
+    }
+  }
+}

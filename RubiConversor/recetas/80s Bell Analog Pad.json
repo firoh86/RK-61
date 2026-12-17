@@ -1,0 +1,143 @@
+{
+  "name": "80s Bell Analog Pad",
+  "category": "Pad",
+  "description": "Capa FM de campana que se apaga en 1,5 s sobre un pad de sierras que entra despacio. Macro 1 abre los dos filtros; Macro 2 sube el índice FM. Base: preset de fábrica «Bell Attack Pad / Campana Sobre Pad». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "FM",
+      "level": -9,
+      "fm": {
+        "algorithm": "4>3 + 2>1",
+        "feedback": 0.0,
+        "key_scale": 0.3,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.9,
+            "velocity": 0.3,
+            "attack": 1,
+            "decay": 1500,
+            "sustain": 0.0,
+            "release": 900
+          },
+          {
+            "ratio": 2,
+            "level": 0.4,
+            "velocity": 0.6,
+            "attack": 1,
+            "decay": 1000,
+            "sustain": 0.0,
+            "release": 700
+          },
+          {
+            "ratio": 1,
+            "level": 0.6,
+            "velocity": 0.3,
+            "attack": 1,
+            "decay": 1800,
+            "sustain": 0.0,
+            "release": 900
+          },
+          {
+            "ratio": 7,
+            "level": 0.25,
+            "velocity": 0.7,
+            "attack": 1,
+            "decay": 400,
+            "sustain": 0.0,
+            "release": 300
+          }
+        ]
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 5000,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.4,
+        "velocity": 0.0,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 1,
+        "sustain": 1,
+        "release": 900,
+        "velocity": 0.5
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -13,
+      "osc": {
+        "wave": "Saw",
+        "unison": 4,
+        "detune": 16,
+        "spread": 0.85
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1500,
+        "resonance": 0.12,
+        "env_amount": 0.2,
+        "key_track": 0.5,
+        "velocity": 0.1,
+        "attack": 400,
+        "decay": 1500,
+        "sustain": 0.6,
+        "release": 1500
+      },
+      "amp": {
+        "attack": 450,
+        "decay": 1500,
+        "sustain": 0.9,
+        "release": 1600,
+        "velocity": 0.35
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.2
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -0.5
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.4
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.8,
+      "decay": 3.5,
+      "tone": 0.55,
+      "mix": 0.26
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Warm Brass",
+  "category": "Brass",
+  "description": "Unison de 3 sierras + pulso con PWM lento bajo un LP24 que se abre con un ataque de 80 ms: más gordo y cremoso que el brass del Juno-106. Base: preset de fábrica «Synth Brass». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -14,
+      "osc": {
+        "wave": "Saw",
+        "unison": 3,
+        "detune": 12,
+        "spread": 0.7
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 650,
+        "resonance": 0.15,
+        "env_amount": 0.55,
+        "key_track": 0.5,
+        "velocity": 0.35,
+        "attack": 80,
+        "decay": 700,
+        "sustain": 0.5,
+        "release": 300
+      },
+      "amp": {
+        "attack": 30,
+        "decay": 500,
+        "sustain": 0.88,
+        "release": 300,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "rate": 5.2,
+        "destination": "Pitch",
+        "wheel": 0.3
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -18,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.4
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 650,
+        "resonance": 0.15,
+        "env_amount": 0.55,
+        "key_track": 0.5,
+        "velocity": 0.35,
+        "attack": 80,
+        "decay": 700,
+        "sustain": 0.5,
+        "release": 300
+      },
+      "amp": {
+        "attack": 30,
+        "decay": 500,
+        "sustain": 0.88,
+        "release": 300,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Triangle",
+        "rate": 0.7,
+        "depth": 0.2,
+        "destination": "PWM",
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I+II",
+      "mix": 0.45
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.5,
+      "decay": 1.8,
+      "tone": 0.5,
+      "mix": 0.14
+    }
+  }
+}

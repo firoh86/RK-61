@@ -1,0 +1,61 @@
+{
+  "name": "Classic Tine EP",
+  "category": "E.Piano",
+  "description": "Tine con bell y bark moderados y el trémolo estéreo del Suitcase (paneo a 4,5 Hz). Base: preset de fábrica «Tine EP / Phaser Rhodes». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "E.Piano",
+      "level": -5,
+      "epiano": {
+        "type": "Tine",
+        "bell": 0.5,
+        "bark": 0.4,
+        "tone": 0.5,
+        "tremolo_rate": 4.5,
+        "tremolo_depth": 0.45
+      },
+      "filter": {
+        "cutoff": 20000,
+        "resonance": 0,
+        "key_track": 0
+      },
+      "amp": {
+        "attack": 1,
+        "release": 200,
+        "velocity": 0.6
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Timbre",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.45,
+      "decay": 1.6,
+      "tone": 0.5,
+      "mix": 0.12
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "Grit Bell",
+  "category": "Mallet",
+  "description": "Campana Modal de baqueta dura + un golpe FM corto (cae en 150–400 ms) que ensucia el ataque; drive suave del master para el grano lo-fi. Base: preset de fábrica «Tubular Bell / Crystal Bell». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Modal",
+      "level": -6,
+      "modal": {
+        "type": "Bell",
+        "hardness": 0.8,
+        "decay": 0.8,
+        "damping": 0.35,
+        "position": 0.45
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 6000,
+        "resonance": 0.05,
+        "key_track": 0.5
+      },
+      "amp": {
+        "attack": 1,
+        "release": 1500,
+        "velocity": 0.4
+      }
+    },
+    {
+      "engine": "FM",
+      "level": -14,
+      "fm": {
+        "algorithm": "4>3 + 2>1",
+        "feedback": 0.2,
+        "key_scale": 0.3,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.8,
+            "velocity": 0.4,
+            "attack": 1,
+            "decay": 400,
+            "sustain": 0.0,
+            "release": 200
+          },
+          {
+            "ratio": 3.5,
+            "level": 0.5,
+            "velocity": 0.7,
+            "attack": 1,
+            "decay": 250,
+            "sustain": 0.0,
+            "release": 150
+          },
+          {
+            "ratio": 2,
+            "level": 0.5,
+            "velocity": 0.4,
+            "attack": 1,
+            "decay": 350,
+            "sustain": 0.0,
+            "release": 200
+          },
+          {
+            "ratio": 5.25,
+            "level": 0.35,
+            "velocity": 0.8,
+            "attack": 1,
+            "decay": 150,
+            "sustain": 0.0,
+            "release": 100
+          }
+        ]
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 5000,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.4,
+        "velocity": 0.0,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 1,
+        "sustain": 1,
+        "release": 200,
+        "velocity": 0.6
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Timbre",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -1.0
+      }
+    ]
+  },
+  "fx": {
+    "drive": 0.2,
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.6,
+      "decay": 2.2,
+      "tone": 0.5,
+      "mix": 0.18
+    }
+  }
+}

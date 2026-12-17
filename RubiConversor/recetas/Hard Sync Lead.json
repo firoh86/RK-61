@@ -1,0 +1,94 @@
+{
+  "name": "Hard Sync Lead",
+  "category": "Lead",
+  "description": "Sierra con hard sync a +7 st; la envolvente de filtro barre el sync en cada nota y la rueda lo lleva más arriba. Mono con glide corto. Base: preset de fábrica «Sync Lead». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono",
+    "glide_time": 30
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -10,
+      "osc": {
+        "wave": "Saw",
+        "unison": 2,
+        "detune": 6,
+        "spread": 0.3,
+        "sync": 7
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 4500,
+        "resonance": 0.15,
+        "env_amount": 0.25,
+        "key_track": 0.5,
+        "velocity": 0.0,
+        "attack": 2,
+        "decay": 600,
+        "sustain": 0.4,
+        "release": 250
+      },
+      "amp": {
+        "attack": 2,
+        "decay": 300,
+        "sustain": 1.0,
+        "release": 180,
+        "velocity": 0.4
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.4,
+        "depth": 0.1,
+        "destination": "Pitch",
+        "delay": 500,
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -0.5
+      },
+      {
+        "source": "Filter Env",
+        "destination": "Sync",
+        "amount": 0.6
+      },
+      {
+        "source": "Mod Wheel",
+        "destination": "Sync",
+        "amount": 0.5
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": true,
+      "time": 375,
+      "feedback": 0.3,
+      "mix": 0.16
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.5,
+      "decay": 1.8,
+      "tone": 0.55,
+      "mix": 0.12
+    }
+  }
+}

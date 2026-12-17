@@ -50,6 +50,9 @@
   - Pluck: Mandolin, Muted Guitar, Koto, Banjo. Strings: Pizzicato Strings, Ensemble Strings.
   - Keys: Celesta, Toy Piano, Wah Clav (rueda = wah). Organ: Drive Organ, Pipe Organ, Combo Organ.
 - [ ] **House Organ** (D-080, nuevo): ¿suena a ese órgano hueco y nasal de los stabs del house? Prueba acordes cortos y la Macro 1 (drawbars agudos). Si no, dime cómo lo oyes y cambio el registro.
+- [ ] **3 VCO Bass** (Bass) y **Synth Comp** (Poly), D-080: el bajo, ¿tiene cuerpo y golpe sin embarrar? ¿Se oye el movimiento del PWM? El comp, ¿acompaña bien con acordes y entra el filtro al tocar fuerte? Dime qué ajustar.
+- [ ] **Estilo Moog y mezclas (D-081, 8 presets nuevos):** Funk Bass, Taurus Bass (Bass); Moog Brass (Poly); Fat Solo Lead, Moog Flute (Lead); Moog Pluck (Pluck); Piano Bloom (Poly: toca suave y fuerte, ¿florece el pad y entra el martillo?); Wood Organ (Organ). Dime cuáles se quedan, cuáles ajusto y cuáles se quitan.
+- [ ] **49 recetas clásicas (D-083):** bajos, metales, leads, pads, cuerdas, campanas y E.Pianos de estilo clásico (lista en `CONTROL_CALIDAD.md`). Escúchalas y marca cuáles quitar o ajustar. Ojo con las repetidas en espíritu: *90s Club Organ* y *House Organ*, *Mono Funk Bass* y *Funk Bass*, *Classic Mono Bass* y *Moog Bass*.
   - E.Piano: Overdriven Wurly, Phaser Rhodes, Dyno Tines. Piano: Honky-tonk, Dark Cinematic Piano.
   - Pad: Juno Pad, Sweep Pad, Glass Pad, Evolving PD Pad. Brass: Soft Brass Pad.
   - Lead: Moog Lead, Square Lead, Sine Whistle. Bass: Slap Bass, Acid Bass, Rubber Bass, Sub Bass, 808 Bass, 808 Grit (en legato desliza).
@@ -61,3 +64,4 @@
 
 ## 5. Cierre técnico del plan
 - [ ] AUD-005 (motor String ≈ 1,7 dB más bajo a 96/192 kHz), pluginval, escalado de pantalla. (VST3 probado en FL Studio y guía de uso revisada: hechos.)
+- [ ] **Rueda del GO:KEYS (D-085):** gira la rueda despacio y deprisa: tiene que recorrer los presets seguidos sin saltar de categoría; los botones de categoría siguen funcionando como antes.

@@ -1,0 +1,81 @@
+{
+  "name": "G-Funk Whistle Lead",
+  "category": "Lead",
+  "description": "Triángulo agudo (más armónicos que un seno, para que Macro 1 tenga qué abrir), portamento suave siempre activo y vibrato con la rueda. Base: preset de fábrica «Sine Whistle». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono",
+    "glide_time": 120,
+    "glide_mode": "Always"
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -9,
+      "osc": {
+        "wave": "Triangle"
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 1500,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.8,
+        "velocity": 0.0,
+        "attack": 3,
+        "decay": 300,
+        "sustain": 1.0,
+        "release": 200
+      },
+      "amp": {
+        "attack": 30,
+        "decay": 300,
+        "sustain": 1.0,
+        "release": 250,
+        "velocity": 0.4
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.5,
+        "depth": 0.12,
+        "destination": "Pitch",
+        "delay": 400,
+        "wheel": 0.4
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -0.5
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": true,
+      "time": 420,
+      "feedback": 0.3,
+      "mix": 0.15
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.6,
+      "decay": 2.4,
+      "tone": 0.5,
+      "mix": 0.2
+    }
+  }
+}

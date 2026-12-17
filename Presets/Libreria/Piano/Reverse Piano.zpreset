@@ -9,6 +9,7 @@
     <PARAM id="fx_delay_mix" value="0.25"/>
     <PARAM id="fx_delay_on" value="0.0"/>
     <PARAM id="fx_delay_time" value="375.0000305175781"/>
+    <PARAM id="fx_drive" value="0.0"/>
     <PARAM id="fx_eq_high" value="0.0"/>
     <PARAM id="fx_eq_low" value="0.0"/>
     <PARAM id="fx_eq_mid" value="0.0"/>
@@ -96,7 +97,7 @@
     <PARAM id="p1_fm_alg" value="1.0"/>
     <PARAM id="p1_fm_fb" value="0.0"/>
     <PARAM id="p1_fm_key" value="0.0"/>
-    <PARAM id="p1_level" value="-1.899997711181641"/>
+    <PARAM id="p1_level" value="-1.799999237060547"/>
     <PARAM id="p1_lfo_delay" value="0.0"/>
     <PARAM id="p1_lfo_depth" value="0.0"/>
     <PARAM id="p1_lfo_dest" value="0.0"/>
@@ -132,8 +133,8 @@
     <PARAM id="p1_pn_hard" value="0.550000011920929"/>
     <PARAM id="p1_pn_inharm" value="1.0"/>
     <PARAM id="p1_pn_reso" value="0.6000000238418579"/>
-    <PARAM id="p1_pn_rev_len" value="1.799999952316284"/>
-    <PARAM id="p1_pn_rev_mix" value="1.0"/>
+    <PARAM id="p1_pn_rev_len" value="0.800000011920929"/>
+    <PARAM id="p1_pn_rev_mix" value="0.800000011920929"/>
     <PARAM id="p1_pn_room" value="0.5"/>
     <PARAM id="p1_pn_thump" value="0.1200000047683716"/>
     <PARAM id="p1_pn_width" value="0.6500000357627869"/>

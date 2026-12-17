@@ -394,11 +394,118 @@ Formato: contexto → decisión → consecuencias. Si una decisión se revierte,
 - **Pruebas ajustadas:** `piano_afinacion` (el 10.º parcial de La2 sube más de 1100,8 Hz en vez de 1101,5) y `piano_registro` (mide la potencia media de L y R, no solo L).
 - **Riesgo:** al ser global, Felt cambia algo (graves menos puros, afinación estirada). Si no gusta, se puede mantener Felt como estaba con un selector Board (Off / Grand / Upright), opción que se descartó por ahora.
 
-## D-080 — House Organ: el órgano hueco de los stabs de los 90
+## D-090 — Categoría en el visor de presets
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de compilar)
+- **Contexto:** el usuario quiere ver en qué categoría está el preset que suena.
+- **Decisión:** el visor azul muestra `Categoría · 01-Nombre` (por ejemplo `Strings · 01-80s Strings`); los presets de usuario, `User · Nombre`. Los submenús siguen con `01-Nombre`, porque ya cuelgan de su categoría. Solo cambia el texto mostrado; el nombre del preset no se toca.
+- **Consecuencias:** el texto no es ya uno de los elementos del menú, así que el visor se escribe con `setText` tras marcar el elemento activo; el menú marca igualmente el preset actual.
+
+## D-089 — Visor de presets más ancho
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de compilar)
+- **Contexto:** con el número delante del nombre (D-086) y nombres largos como `Analog Ensemble Strings`, el visor azul quedaba justo.
+- **Decisión:** el bloque de navegación de presets (flechas, visor y botones) ya no se limita a 580 px: ocupa todo el hueco entre la marca y el vúmetro/VEL, dejando 10 px de aire a cada lado. El visor gana ese ancho (unos 100 px con la barra del estándar). Los bloques de la derecha (VEL, master, vúmetro, Panic, teclado, audio) no se mueven; las flechas y los botones Save/Delete/Load/Init se apartan unos píxeles hacia fuera.
+- **Consecuencias:** deja sitio para añadir la categoría delante del nombre si se decide.
+
+## D-088 — Music Box afinado
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de oído)
+- **Contexto:** el usuario oía el Music Box desafinado. Era el tipo Bell del motor Modal: sus modos son los de una campana (un «hum» una octava abajo, una tercera menor en 1,183 y una quinta en 1,506), que a una caja de música le dan un acorde raro encima de cada nota.
+- **Decisión:** pasa al tipo Vibraphone (modos 1, 4 y 10, armónicos) con dureza 0,7 y caída 0,25; el resto igual (amortiguador 0,7, filtro a 5 kHz, tune +12, sala suave). Se regenera con `RK61_ONLY="Music Box"` y se nivela: −18,0 LUFS, pp→ff 9,1 dB, registro 3,4 dB, Macro 1 +9,9 dB.
+- **Consecuencias:** el Glockenspiel, el Crystal Bell y el Tubular Bell siguen siendo tipo Bell (en el tubular es lo buscado). Si el Glockenspiel también suena raro, se le puede aplicar lo mismo.
+
+## D-087 — Reverse Piano por defecto: 80 % y 0,8 s
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de oído)
+- **Contexto:** el usuario prefiere el Reverse Piano menos extremo: antes era 100 % al revés y 1,8 s de crecimiento.
+- **Decisión:** el preset carga con Reverse 80 % y Length 0,8 s (`pn_rev_mix` 0.8, `pn_rev_len` 0.8); el resto igual. Regenerado con `RK61_ONLY="Reverse Piano"` y nivelado otra vez: −18,0 LUFS, pp→ff 21 dB, limitador 2,6 dB en el caso extremo.
+- **Consecuencias:** con la mezcla por debajo del 100 % suenan a la vez el piano normal y el invertido, así que la CPU sube (de 7,5 % a 17,8 % en la medida, 5,7× tiempo real, justo por debajo del mínimo de 6× del control). Es un coste normal para un PC, pero queda anotado por si se quiere vigilar.
+
+## D-086 — Número de preset delante del nombre
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de compilar)
+- **Contexto:** con 157 presets el usuario quiere llevar la cuenta de cuál está escuchando y anotar los que quitará.
+- **Decisión:** en el visor azul y en los submenús de cada categoría el preset sale como `01-Dark Cinematic Piano`: la posición dentro de su categoría, con dos cifras, en el orden alfabético en que se muestra. Los presets de usuario no llevan número. Solo cambia el texto del menú (`TopBarComponent::rebuildPresetList`); el nombre real del preset no se toca.
+- **Consecuencias:** el número cambia si se añade o quita un preset de la categoría, así que para listar los que se quitan conviene apuntar el nombre y no solo el número.
+
+## D-085 — La rueda del GO:KEYS ya no se confunde con un botón de categoría
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de probar con el teclado)
+- **Contexto:** al girar la rueda del GO:KEYS 3 el preset saltaba de categoría. La rueda manda Program Change ±1, pero si se gira deprisa los mensajes pueden llegar agrupados (±2, ±3…); el código solo aceptaba ±1 como rueda y trataba cualquier otro salto como un botón de categoría (D-059), que se reconoce por tramos y cambia de categoría.
+- **Decisión:** en `VoiceManager` un salto que no llega a un número de inicio de botón (96:0, 96:21, 96:39, 96:53, 97:69) y es de hasta ±4 cuenta como pasos de la rueda. Repetir el mismo número que no es de un botón se ignora. Los botones siguen igual porque siempre mandan el primer sonido de su categoría.
+- **Consecuencias:** si aun así saltara, hay que anotar los números que muestra la barra de estado (diagnóstico «2 · canal · LSB · programa») al girar la rueda y ajustar el umbral con ellos.
+
+## D-084 — Nombres descriptivos para las recetas clásicas
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de oído)
+- **Contexto:** los 49 presets de D-083 llevaban nombres de sintetizadores y marcas comerciales (Juno, Minimoog, DX7, Prophet, TB-303, CS-80…). El proyecto se publica con licencia libre y conviene que los nombres que ve el usuario sean descriptivos.
+- **Decisión:** se renombran 42 de los 49 (los otros 7 ya eran descriptivos: Robot Vowel Bass, Hybrid Pop Brass, G-Funk Whistle Lead, Hoover Lead, 80s Bell Analog Pad, 80s Digital Choir Pad y Crystal Strings). Cada preset sigue en su carpeta de `Presets/Libreria/<Categoría>/`; cambian el nombre interno, el fichero, la receta JSON de `rubiconversor/recetas/` y las filas de `CONTROL_CALIDAD.md`. El sonido no cambia ni un parámetro, así que el nivelado de D-083 sigue valiendo. Ningún nombre nuevo coincide con otro de la librería.
+- **Consecuencias:** los registros `Registro_sonidos_clasicos_vol1/2.md` y las descripciones dentro de las recetas conservan la referencia original como documentación. Tabla de equivalencias:
+
+| Categoría | Nombre nuevo | Nombre anterior (referencia original) |
+|---|---|---|
+| Bass | Phase Bass | CZ Phase Bass |
+| Bass | Organ Bass | House Organ Bass |
+| Bass | Sub Square Bass | Juno Sub Square Bass |
+| Bass | Classic Mono Bass | Minimoog Classic Bass |
+| Bass | Mono Funk Bass | Minimoog Funk Bass |
+| Bass | Punchy Bass | Polysix Punchy Bass |
+| Bass | Snappy Bass | SH-101 Snappy Bass |
+| Bass | Resonant Acid Bass | TB-303 Acid Bass |
+| Bass | Digital FM Bass | TX81Z Lately Bass |
+| Brass | Warm Brass | Alpha Juno Warm Brass |
+| Brass | Blade Brass | CS-80 Blade Brass |
+| Brass | Metallic Brass | DX7 Metallic Brass |
+| Brass | Analog Poly Brass | Jupiter-8 Synth Brass |
+| Brass | Pop Hit Brass | MJ 87 Brass |
+| Brass | Big Jump Brass | OB-Xa Jump Brass |
+| E.Piano | Crystal E.Piano | DX7 Crystal E.Piano |
+| E.Piano | Classic Tine EP | Rhodes Tine Classic |
+| E.Piano | Pop Reed EP | Wurlitzer Reed Pop |
+| Hits | Sci-Fi Sample Hold | ARP S-H Sci-Fi |
+| Lead | Sync Sweep Lead | ARP Sync Lead |
+| Lead | Thick Mono Lead | Minimoog Fat Lead |
+| Lead | Hard Sync Lead | Prophet-5 Hard Sync Lead |
+| Lead | Mono Lead | SH-101 Mono Lead |
+| Lead | Anthem Saw Lead | SuperSaw Anthem Lead |
+| Mallet | FM Tubular Bell | DX7 Tubular Bell |
+| Mallet | Grit Bell | SQ-80 Grit Bell |
+| Organ | 90s Club Organ | 90s House Organ |
+| Organ | Gospel Rock Organ | B-3 Gospel Rock |
+| Pad | Glassy Pad | CZ Glassy Pad |
+| Pad | Warm Analog Pad | Juno Warm Pad |
+| Pad | Wide Lush Pad | OB-8 Lush Pad |
+| Pad | Brass Pad | Prophet Brass Pad |
+| Pad | Talk Choir Pad | Talkbox Vowel Choir Pad |
+| Pluck | Resonant Pluck | CZ Resonant Pluck |
+| Pluck | FM Harp | DX7 FM Harp |
+| Pluck | Poly Keys | Juno Poly Keys |
+| Poly | Neon Poly | Blinding Poly |
+| Poly | Poly Stab | Jupiter Poly Stab |
+| Poly | Poly Sweep | Oberheim Poly Sweep |
+| Strings | Silk Strings | CS-80 Silk Strings |
+| Strings | Chorus Strings | Juno Chorus Strings |
+| Strings | Analog Ensemble Strings | Polysix Ensemble Strings |
+
+## D-083 — Las 49 recetas clásicas entran en la librería de fábrica
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de oído)
+- **Contexto:** el usuario trae dos tandas de recetas JSON (33 + 13) escritas con una IA, más los tres presets de prueba del conversor, y quiere que entren en la librería.
+- **Decisión:** se validan con `rk61_preset.py`, se convierten y se nivelan con `rk61_render --level` (D-082) y se copian a `Presets/Libreria/<Categoría>/`: 10 Bass, 7 Brass, 7 Lead, 7 Pad, 4 Strings, 3 E.Piano, 3 Pluck, 3 Poly, 2 Mallet, 2 Organ y 1 Hits. Todos quedan entre −17,9 y −19,0 LUFS; ninguno tocó el limitador por encima de 7,2 dB en el caso extremo. Se retocaron en el JSON seis casos con la Macro 2 casi inerte (Hybrid Pop Brass, 80s Bell Analog Pad, Crystal Strings, FM Tubular Bell, Grit Bell: Macro 2 → Cutoff oscuro; 80s Digital Choir Pad: Timbre 100 %); *Organ Bass* lleva más sustain para poder llegar a −18 LUFS.
+- **Generador:** `makeLibrary` incorpora ahora cualquier `.zpreset` de la carpeta de destino que no genere él (con su categoría) y lo nivela y registra en `CONTROL_CALIDAD.md`; sustituye a la lista fija de hechos a mano.
+- **Consecuencias:** 157 presets. Los fuentes JSON están en `rubiconversor/recetas/`. Quedan sin cumplir el control de Macro 1 (> +2 dB de brillo) siete presets que ya son brillantes de partida (Digital FM Bass, Resonant Pluck, Blade Brass, Thick Mono Lead, Glassy Pad, Pop Hit Brass, Organ Bass): el mando abre el filtro pero se oye poco. Los nombres con marcas de sintetizadores se sustituyeron por nombres descriptivos en D-084.
+
+## D-082 — Presets desde JSON (conversor) y nivelado con `--level`
+**Fecha:** 2026-12-17 · **Estado:** Aceptada
+- **Contexto:** el usuario prepara un kit (`rubiconversor/`) para que una IA escriba presets en JSON legible y un script los convierta a `.zpreset`. El conversor no mide volumen.
+- **Decisión:** `rk61_render --level <entrada> <salida>` lee los `.zpreset` de la carpeta de entrada y aplica el mismo nivelado que `--make-library`: −18 LUFS (acorde Do3-Mi3-Sol3, v100), limitador ≤ 11 dB en el caso extremo y ≤ 1 dB con un acorde por mano a v90, más el control de calidad. Guarda en `<salida>/<categoría>/<nombre>.zpreset`; las capas apagadas conservan su nivel; los parámetros desconocidos se ignoran. No toca `Presets/Libreria` ni `CONTROL_CALIDAD.md`.
+- **Consecuencias:** cualquier preset que salga del conversor se nivela en un paso antes de usarlo. Un preset que no llega a −18 ni con el nivel al máximo (+6 dB) es demasiado flojo de diseño (percusivo con sustain bajo); se corrige en el JSON, no con el volumen.
+
+## D-081 — Estilo Moog y mezclas de motores
+**Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de oído)
+- **Contexto:** el usuario quiere sonidos cercanos a un Moog y algo «muy nuestro» que aproveche que cada parcial puede llevar un motor distinto. Decide escuchar antes de dejar todo en la librería.
+- **Decisión:** 8 presets, sin mandos ni código de motor nuevos (solo el generador): **Funk Bass** (Bass, mono, filtro que ladra), **Taurus Bass** (Bass, pedal largo con seno grave), **Moog Brass** (Poly, filtro que se abre despacio), **Fat Solo Lead** (Lead, tres osciladores, glide 90 ms), **Moog Pluck** (Pluck, cola breve; −20,4 LUFS por el margen del limitador), **Moog Flute** (Lead, triangular con vibrato retardado) y las mezclas **Piano Bloom** (Poly: Piano con *Vel > Lvl* 100 % + pad de sierras con *Vel > Lvl* 15 % + campana Modal: suave se oye el pad, fuerte entra el martillo) y **Wood Organ** (Organ: drawbars `008060400` + golpe de marimba Modal).
+- **Consecuencias:** 108 presets. Todos pasan el control de calidad; Macro 1 con más recorrido en Brass, Lead y Flute (100 %); Taurus y Flute usan la convención de Macro 2 sin PWM. El usuario escucha y poda: los que no convenzan se borran de `Presets/Libreria` y de `makeLibrary`. Rango de teclas por parcial (split) sigue sin hacerse.
+
+## D-080 — House Organ, 3 VCO Bass y Synth Comp: tres sonidos de teclados de los 90
 **Fecha:** 2026-12-17 · **Estado:** Aceptada
 - **Contexto:** el usuario pide acercarse al sonido «Organ 2» de un teclado de muestras clásico, sin muestras (D-001) y sin controles nuevos.
 - **Decisión:** preset **House Organ** con el motor Organ: drawbars `008460503` (8′ con 2⅔′ y 1⅗′, armónicos impares, timbre hueco y nasal), percusión de 3.ª rápida, release corto, sin Leslie ni vibrato y reverb de sala pequeña. Nombre sin marcas. Se nivela a −18 LUFS como el resto. Vive en `buildSynth80sLibrary` junto a los demás órganos.
-- **Consecuencias:** 98 presets. Falta oírlo: el registro de drawbars se ajusta tocándolo. No se imita la textura de muestra (ataque grabado), solo el carácter. Se añade `Tools/Installer/RK61.iss` para generar el instalador con Inno Setup.
+- **También:** **3 VCO Bass** (Bass: sierra, pulso con PWM lento y cuadrada una octava abajo, filtro LP24 con golpe corto, monofónico sin glide; distinto del Moog Bass, que lleva glide y es más cerrado) y **Synth Comp** (Poly: sierra doble y pulso con PWM lento, filtro que entra con la fuerza; acompañamiento de acordes analógico estilo Prophet-5, seco). Son dos presets separados porque el RK-61 no tiene *split* de teclado (los cuatro parciales suenan en todo el teclado); un rango de teclas por parcial queda como idea a decidir.
+- **Consecuencias:** 100 presets. Falta oírlo: el registro de drawbars se ajusta tocándolo. No se imita la textura de muestra (ataque grabado), solo el carácter. Se añade `Tools/Installer/RK61.iss` para generar el instalador con Inno Setup.
 
 ## D-079 — Licencia AGPLv3 y repositorio público
 **Fecha:** 2026-12-17 · **Estado:** Aceptada

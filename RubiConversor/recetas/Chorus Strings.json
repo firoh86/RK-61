@@ -1,0 +1,111 @@
+{
+  "name": "Chorus Strings",
+  "category": "Strings",
+  "description": "Sierras con una segunda capa una octava arriba, LP12 abierto y vibrato retardado; Chorus II da el movimiento estéreo. Base: preset de fábrica «80s Strings». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -12,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 3500,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.6,
+        "velocity": 0.1,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 250,
+        "decay": 1000,
+        "sustain": 0.9,
+        "release": 900,
+        "velocity": 0.3
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.0,
+        "depth": 0.05,
+        "destination": "Pitch",
+        "delay": 600,
+        "wheel": 0.25
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -22,
+      "tune": 12,
+      "fine": -5,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 4500,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.6,
+        "velocity": 0.1,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 280,
+        "decay": 1000,
+        "sustain": 0.9,
+        "release": 900,
+        "velocity": 0.3
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.0,
+        "depth": 0.05,
+        "destination": "Pitch",
+        "delay": 600,
+        "wheel": 0.25
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -0.5
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus II",
+      "mix": 0.6
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.7,
+      "decay": 3.0,
+      "tone": 0.5,
+      "mix": 0.24
+    }
+  }
+}

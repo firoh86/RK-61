@@ -1,0 +1,108 @@
+{
+  "name": "Snappy Bass",
+  "category": "Bass",
+  "description": "Sierra + sub-oscilador cuadrado, envolvente de filtro muy corta (150 ms) y release seco: directo y percusivo. Base: preset de fábrica «Moog Bass / Drive Bass». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono"
+  },
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -9,
+      "osc": {
+        "wave": "Saw"
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 350,
+        "resonance": 0.3,
+        "env_amount": 0.6,
+        "key_track": 0.4,
+        "velocity": 0.4,
+        "attack": 1,
+        "decay": 150,
+        "sustain": 0.15,
+        "release": 60
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 250,
+        "sustain": 0.6,
+        "release": 60,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.12
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -13,
+      "tune": -12,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.5
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 300,
+        "resonance": 0.2,
+        "env_amount": 0.4,
+        "key_track": 0.4,
+        "velocity": 0.3,
+        "attack": 1,
+        "decay": 150,
+        "sustain": 0.15,
+        "release": 60
+      },
+      "amp": {
+        "attack": 1,
+        "decay": 250,
+        "sustain": 0.6,
+        "release": 60,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.12
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": false
+    }
+  }
+}

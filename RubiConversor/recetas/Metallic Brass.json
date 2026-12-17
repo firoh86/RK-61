@@ -1,0 +1,107 @@
+{
+  "name": "Metallic Brass",
+  "category": "Brass",
+  "description": "Tres moduladores sobre una portadora (algoritmo 4, 3, 2>1) con feedback: ataque brillante y mordiente que crece con la velocidad. Base: preset de fábrica «FM Brass». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "FM",
+      "level": -8,
+      "fm": {
+        "algorithm": "4, 3, 2>1",
+        "feedback": 0.4,
+        "key_scale": 0.3,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.9,
+            "velocity": 0.3,
+            "attack": 10,
+            "decay": 500,
+            "sustain": 0.8,
+            "release": 200
+          },
+          {
+            "ratio": 1,
+            "level": 0.5,
+            "velocity": 0.85,
+            "attack": 50,
+            "decay": 400,
+            "sustain": 0.45,
+            "release": 200
+          },
+          {
+            "ratio": 2,
+            "level": 0.22,
+            "velocity": 0.7,
+            "attack": 30,
+            "decay": 300,
+            "sustain": 0.3,
+            "release": 200
+          },
+          {
+            "ratio": 1,
+            "level": 0.35,
+            "velocity": 0.8,
+            "attack": 40,
+            "decay": 600,
+            "sustain": 0.5,
+            "release": 200
+          }
+        ]
+      },
+      "filter": {
+        "cutoff": 20000,
+        "resonance": 0,
+        "key_track": 0
+      },
+      "amp": {
+        "attack": 1,
+        "sustain": 1,
+        "release": 250,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.3
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Timbre",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Cutoff",
+        "amount": -1.0
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I",
+      "mix": 0.3
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.45,
+      "decay": 1.6,
+      "tone": 0.5,
+      "mix": 0.14
+    }
+  }
+}

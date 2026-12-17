@@ -101,8 +101,17 @@ void VoiceManager::handleMidiMessage (const juce::MidiMessage& m)
         int delta = lastProgram >= 0 ? value - lastProgram : 0;
         if (delta > range / 2) delta -= range;
         if (delta < -range / 2) delta += range;
-        if (lastProgram >= 0 && std::abs (delta) == 1)
+        // Los botones de categoría mandan siempre el primer sonido de su categoría. Si el número no es
+        // uno de esos, es la rueda: al girarla deprisa los mensajes pueden llegar agrupados (±2, ±3…)
+        // y eso no puede tomarse por un botón, porque saltaría de categoría (D-085).
+        constexpr int b96 = 96 * 128, b97 = 97 * 128;
+        const bool isStart = value == b96 || value == b96 + 21 || value == b96 + 39 || value == b96 + 53 || value == b97 + 69;
+        if (lastProgram >= 0 && (std::abs (delta) == 1 || (! isStart && delta != 0 && std::abs (delta) <= 4)))
             monitor.dialSteps.fetch_add (delta, std::memory_order_relaxed);   // dial o flechas
+        else if (lastProgram >= 0 && delta == 0 && ! isStart)
+        {
+            // Mismo número que el anterior y no es un botón: nada que hacer.
+        }
         else
         {
             monitor.buttonValue = value;                                       // botón (o el primero: la UI decide)

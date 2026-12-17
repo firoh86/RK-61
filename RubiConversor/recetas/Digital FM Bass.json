@@ -1,0 +1,111 @@
+{
+  "name": "Digital FM Bass",
+  "category": "Bass",
+  "description": "Bajo FM de dos pares: el modulador 2 da el golpe brillante y cae rápido; el par 4>3 una octava abajo pone el cuerpo. Feedback para el gruñido. Base: preset de fábrica «FM Bass». Nivel orientativo: pásalo por rk61_render --level.",
+  "global": {
+    "voice_mode": "Mono"
+  },
+  "partials": [
+    {
+      "engine": "FM",
+      "level": -3,
+      "fm": {
+        "algorithm": "4>3 + 2>1",
+        "feedback": 0.35,
+        "key_scale": 0.5,
+        "operators": [
+          {
+            "ratio": 1,
+            "level": 0.9,
+            "velocity": 0.2,
+            "attack": 1,
+            "decay": 1500,
+            "sustain": 0.55,
+            "release": 120
+          },
+          {
+            "ratio": 1,
+            "level": 0.5,
+            "velocity": 0.7,
+            "attack": 1,
+            "decay": 300,
+            "sustain": 0.15,
+            "release": 120
+          },
+          {
+            "ratio": 0.5,
+            "level": 0.55,
+            "velocity": 0.2,
+            "attack": 1,
+            "decay": 1500,
+            "sustain": 0.5,
+            "release": 120
+          },
+          {
+            "ratio": 1,
+            "level": 0.3,
+            "velocity": 0.6,
+            "attack": 1,
+            "decay": 200,
+            "sustain": 0.0,
+            "release": 120
+          }
+        ]
+      },
+      "filter": {
+        "type": "LP24",
+        "cutoff": 1200,
+        "resonance": 0.05,
+        "env_amount": 0.0,
+        "key_track": 0.6,
+        "velocity": 0.0,
+        "attack": 5,
+        "decay": 600,
+        "sustain": 0.0,
+        "release": 400
+      },
+      "amp": {
+        "attack": 2,
+        "sustain": 1,
+        "release": 120,
+        "velocity": 0.5
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.2,
+        "depth": 0.0,
+        "destination": "Pitch",
+        "delay": 0,
+        "wheel": 0.15
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 0.5
+      },
+      {
+        "source": "Macro 2",
+        "destination": "Timbre",
+        "amount": 0.6
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": false
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": false
+    }
+  }
+}

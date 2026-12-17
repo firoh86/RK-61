@@ -1,0 +1,122 @@
+{
+  "name": "Blade Brass",
+  "category": "Brass",
+  "description": "Dos capas muy abiertas (pan ±0,4) y desafinadas, LP12 con envolvente lenta y mucha velocidad al filtro; la rueda abre el brillo (Mod Wheel > Cutoff) y añade vibrato a la vez, como el ribbon y el aftertouch del CS-80. Reverb grande estilo Vangelis. Base: preset de fábrica «Soft Brass Pad / Synth Brass». Nivel orientativo: pásalo por rk61_render --level.",
+  "partials": [
+    {
+      "engine": "Analog",
+      "level": -14,
+      "fine": -6,
+      "pan": -0.4,
+      "osc": {
+        "wave": "Saw",
+        "unison": 2,
+        "detune": 8,
+        "spread": 0.6
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 600,
+        "resonance": 0.2,
+        "env_amount": 0.5,
+        "key_track": 0.5,
+        "velocity": 0.5,
+        "attack": 250,
+        "decay": 1500,
+        "sustain": 0.6,
+        "release": 900
+      },
+      "amp": {
+        "attack": 120,
+        "decay": 1200,
+        "sustain": 0.9,
+        "release": 1200,
+        "velocity": 0.55
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.5,
+        "depth": 0.06,
+        "destination": "Pitch",
+        "delay": 600,
+        "wheel": 0.35
+      }
+    },
+    {
+      "engine": "Analog",
+      "level": -16,
+      "fine": 6,
+      "pan": 0.4,
+      "osc": {
+        "wave": "Square",
+        "pulse_width": 0.45
+      },
+      "filter": {
+        "type": "LP12",
+        "cutoff": 600,
+        "resonance": 0.2,
+        "env_amount": 0.5,
+        "key_track": 0.5,
+        "velocity": 0.5,
+        "attack": 250,
+        "decay": 1500,
+        "sustain": 0.6,
+        "release": 900
+      },
+      "amp": {
+        "attack": 120,
+        "decay": 1200,
+        "sustain": 0.9,
+        "release": 1200,
+        "velocity": 0.55
+      },
+      "lfo": {
+        "wave": "Sine",
+        "rate": 5.5,
+        "depth": 0.06,
+        "destination": "Pitch",
+        "delay": 600,
+        "wheel": 0.35
+      }
+    }
+  ],
+  "modulation": {
+    "matrix": [
+      {
+        "source": "Macro 1",
+        "destination": "Cutoff",
+        "amount": 1.0
+      },
+      {
+        "source": "Macro 2",
+        "destination": "PWM",
+        "amount": 0.8
+      },
+      {
+        "source": "Mod Wheel",
+        "destination": "Cutoff",
+        "amount": 0.35
+      }
+    ]
+  },
+  "fx": {
+    "leslie": {
+      "on": false
+    },
+    "chorus": {
+      "on": true,
+      "mode": "Chorus I",
+      "mix": 0.25
+    },
+    "delay": {
+      "on": false
+    },
+    "reverb": {
+      "on": true,
+      "size": 0.8,
+      "decay": 4.5,
+      "tone": 0.5,
+      "mix": 0.3
+    }
+  }
+}
