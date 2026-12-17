@@ -5,12 +5,12 @@ Sintetizador **standalone + VST3** para **Windows x64**, hecho en C++20 con **JU
 - **4 parciales** por sonido, cada uno con uno de los **7 motores**: Analog, Piano, FM, E.Piano, String, Modal y Organ.
 - Filtros LP24, LP12, HP, BP, Notch y Vowel; dos LFO, matriz de modulación, 2 macros y MIDI Learn.
 - Efectos de master: Drive, Leslie, Chorus/Phaser/Flanger, Delay, Reverb y EQ, más un limitador de seguridad.
-- **97 presets de fábrica** nivelados a −18 LUFS, teclado en pantalla y pantalla completa.
+- **98 presets de fábrica** nivelados a −18 LUFS, teclado en pantalla y pantalla completa.
 
 **Guía de uso (web):** https://firoh86.github.io/#/sonido/rk-61/guia
 
 ## Descarga
-Los instaladores y binarios están en la sección **Releases** del repositorio. Contienen `RK-61.exe` (Standalone) y `RK-61.vst3` (copiar la carpeta a `C:\Program Files\Common Files\VST3\`).
+En la sección **Releases** del repositorio hay un instalador (`RK-61-…-setup.exe`) que instala el Standalone y el VST3 (en `C:\Program Files\Common Files\VST3\`).
 
 > **Aviso de Windows:** el programa no está firmado digitalmente (es gratuito y de libre distribución), así que SmartScreen mostrará «Windows protegió su PC». Pulsa *Más información* y después *Ejecutar de todos modos*.
 
@@ -28,6 +28,7 @@ Detalle paso a paso: [`documentacion/GUIA_COMPILACION.md`](documentacion/GUIA_CO
 | `Source/` | Código del sintetizador |
 | `Tools/OfflineRender/` | `rk61_render`: render sin tarjeta de sonido, pruebas, `--make-library`, `--loudness` y `--audit` |
 | `Presets/Libreria/` | Banco de fábrica por categorías (se incrusta al compilar) |
+| `Tools/Installer/` | Script de Inno Setup (`RK61.iss`) para generar el instalador de Windows |
 | `Resources/` | Logotipo |
 | `documentacion/` | Guía de uso, plan, decisiones, bitácora, arquitectura, parámetros, auditoría y controladores MIDI |
 

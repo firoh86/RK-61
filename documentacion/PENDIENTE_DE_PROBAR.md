@@ -49,6 +49,7 @@
   - Mallet: Glockenspiel, Music Box, Kalimba, Steel Drum, Xylophone.
   - Pluck: Mandolin, Muted Guitar, Koto, Banjo. Strings: Pizzicato Strings, Ensemble Strings.
   - Keys: Celesta, Toy Piano, Wah Clav (rueda = wah). Organ: Drive Organ, Pipe Organ, Combo Organ.
+- [ ] **House Organ** (D-080, nuevo): ¿suena a ese órgano hueco y nasal de los stabs del house? Prueba acordes cortos y la Macro 1 (drawbars agudos). Si no, dime cómo lo oyes y cambio el registro.
   - E.Piano: Overdriven Wurly, Phaser Rhodes, Dyno Tines. Piano: Honky-tonk, Dark Cinematic Piano.
   - Pad: Juno Pad, Sweep Pad, Glass Pad, Evolving PD Pad. Brass: Soft Brass Pad.
   - Lead: Moog Lead, Square Lead, Sine Whistle. Bass: Slap Bass, Acid Bass, Rubber Bass, Sub Bass, 808 Bass, 808 Grit (en legato desliza).

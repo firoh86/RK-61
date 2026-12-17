@@ -2846,6 +2846,10 @@ std::vector<LibraryPreset> buildSynth80sLibrary()
            { "888888000", 0, true, 0.4f, 6, 12000.0f }, { true, 2, 0.35f, 1.0f },
            { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.55f, 1.8f, 0.55f, 0.16f });
 
+    organ ("House Organ", "Órgano de stabs del house de los 90: hueco y nasal (8′ con 2⅔′ y 1⅗′), percusión corta, sin Leslie ni vibrato y release breve.",
+           { "008460503", 2, true, 0.5f, 0, 8000.0f }, { false, 2, 0.2f, 1.0f },
+           { false, 0, 0.3f, false, 375.0f, 0.3f, 0.18f, true, 0.3f, 0.9f, 0.5f, 0.1f });
+
     // ---------------- KEYS (Fase 11b): Clavinet y clave, con el motor String ----------------
     {
         // Clavinet: cuerda golpeada muy cerca del extremo (nasal), apagada por la lana al soltar.

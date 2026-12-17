@@ -394,6 +394,12 @@ Formato: contexto → decisión → consecuencias. Si una decisión se revierte,
 - **Pruebas ajustadas:** `piano_afinacion` (el 10.º parcial de La2 sube más de 1100,8 Hz en vez de 1101,5) y `piano_registro` (mide la potencia media de L y R, no solo L).
 - **Riesgo:** al ser global, Felt cambia algo (graves menos puros, afinación estirada). Si no gusta, se puede mantener Felt como estaba con un selector Board (Off / Grand / Upright), opción que se descartó por ahora.
 
+## D-080 — House Organ: el órgano hueco de los stabs de los 90
+**Fecha:** 2026-12-17 · **Estado:** Aceptada
+- **Contexto:** el usuario pide acercarse al sonido «Organ 2» de un teclado de muestras clásico, sin muestras (D-001) y sin controles nuevos.
+- **Decisión:** preset **House Organ** con el motor Organ: drawbars `008460503` (8′ con 2⅔′ y 1⅗′, armónicos impares, timbre hueco y nasal), percusión de 3.ª rápida, release corto, sin Leslie ni vibrato y reverb de sala pequeña. Nombre sin marcas. Se nivela a −18 LUFS como el resto. Vive en `buildSynth80sLibrary` junto a los demás órganos.
+- **Consecuencias:** 98 presets. Falta oírlo: el registro de drawbars se ajusta tocándolo. No se imita la textura de muestra (ataque grabado), solo el carácter. Se añade `Tools/Installer/RK61.iss` para generar el instalador con Inno Setup.
+
 ## D-079 — Licencia AGPLv3 y repositorio público
 **Fecha:** 2026-12-17 · **Estado:** Aceptada
 - **Contexto:** el RK-61 va a ser de libre distribución y gratuito (sin venta ni firma de código); el código se publica en GitHub y la guía de uso vive en la web del autor. JUCE tiene doble licencia (AGPLv3 o comercial) y la parte ASIO usa cabeceras GPLv3 (D-022).

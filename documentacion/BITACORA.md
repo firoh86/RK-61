@@ -4,6 +4,9 @@ Resumen por etapas, la más reciente arriba. El detalle de cada decisión está 
 
 ---
 
+## 2026-12-17 — Estilo del Organ 2 de los 90 (D-080)
+- Preset nuevo **House Organ** (Organ), el órgano hueco de los stabs del house, con el motor Organ y sin Leslie: 98 presets. Nivelado a −18 LUFS. Se añade `Tools/Installer/RK61.iss` (Inno Setup) para generar el instalador.
+
 ## 2026-12-17 — Repositorio y licencia (D-079)
 - VST3 probado en FL Studio y capturas de la guía completas. Se añaden `LICENSE` (AGPLv3), `CHANGELOG.md`, un `README.md` nuevo y un `.gitignore` más completo; se quita `limpiar_restos.bat` de la documentación.
 

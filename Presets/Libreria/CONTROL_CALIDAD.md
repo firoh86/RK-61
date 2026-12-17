@@ -40,6 +40,7 @@ Generado por `rk61_render --make-library`. Objetivo de volumen: -18 LUFS, máxim
 | Organ | Jazz Organ | -17.9 | 2.0 | 2.3 | -2.4 dBFS / lim 0.0 dB | 2.9 % | +47.8 dB brillo | -7.1 dB cambio |
 | Organ | Rock Organ | -17.8 | 2.4 | 2.4 | -6.7 dBFS / lim 0.0 dB | 3.4 % | +33.8 dB brillo | -4.0 dB cambio |
 | Organ | Gospel Organ | -17.8 | 2.4 | 2.4 | -3.5 dBFS / lim 0.0 dB | 4.1 % | +16.9 dB brillo | -3.1 dB cambio |
+| Organ | House Organ | -18.0 | 1.4 | 0.2 | -4.8 dBFS / lim 0.0 dB | 3.3 % | +8.4 dB brillo | -2.3 dB cambio |
 | Keys | Clavinet | -18.0 | 8.7 | 12.4 | -0.3 dBFS / lim 2.8 dB | 1.3 % | +4.3 dB brillo | -4.4 dB cambio |
 | Keys | Harpsichord | -18.0 | 7.1 | -1.5 | -4.9 dBFS / lim 0.0 dB | 2.3 % | +3.7 dB brillo | -6.9 dB cambio |
 | Pad | Velvet Saw Pad | -18.0 | 4.9 | 8.8 | -2.6 dBFS / lim 0.0 dB | 2.0 % | +21.5 dB brillo | 2.0 dB cambio |
