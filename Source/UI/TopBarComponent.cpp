@@ -16,6 +16,8 @@ TopBarComponent::TopBarComponent (PluginProcessor& p, std::function<void()> show
     nextButton.onClick  = [this, &presets] { presets.loadAdjacent (+1); refresh(); };
     saveButton.onClick  = [this] { savePreset(); };
     deleteButton.onClick = [this] { deletePreset(); };
+    moreButton.onClick  = [this] { showPresetMenu(); };
+    moreButton.setTooltip ("Rename the preset / export its recipe");
     loadButton.onClick  = [this] { loadPresetFromDisk(); };
     initButton.onClick  = [this, &presets] { presets.initPreset(); refresh(); };
     panicButton.onClick = [this] { processor.requestPanic(); };
@@ -44,10 +46,10 @@ TopBarComponent::TopBarComponent (PluginProcessor& p, std::function<void()> show
     audioButton.setVisible (juce::JUCEApplicationBase::isStandaloneApp());
     fullButton.setVisible (juce::JUCEApplicationBase::isStandaloneApp());
 
-    for (auto* c : std::initializer_list<juce::Component*> { &prevButton, &nextButton, &presetBox, &saveButton, &deleteButton, &loadButton,
+    for (auto* c : std::initializer_list<juce::Component*> { &prevButton, &nextButton, &presetBox, &saveButton, &deleteButton, &moreButton, &loadButton,
                                                             &initButton, &panicButton, &audioButton, &fullButton, &keysButton, &velocityCurve, &master })
         addChildComponent (c);
-    for (auto* c : std::initializer_list<juce::Component*> { &prevButton, &nextButton, &presetBox, &saveButton, &deleteButton, &loadButton,
+    for (auto* c : std::initializer_list<juce::Component*> { &prevButton, &nextButton, &presetBox, &saveButton, &deleteButton, &moreButton, &loadButton,
                                                             &initButton, &panicButton, &keysButton, &velocityCurve, &master })
         c->setVisible (true);
 
@@ -220,6 +222,87 @@ void TopBarComponent::deletePreset()
     });
 }
 
+void TopBarComponent::showPresetMenu()
+{
+    auto& presets = processor.getPresetManager();
+    juce::PopupMenu menu;
+    menu.addItem (1, "Rename...", presets.isCurrentUser());   // solo los presets propios
+    menu.addItem (2, "Export recipe (.json + .zpreset)...");
+    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&moreButton),
+                        [safe = juce::Component::SafePointer<TopBarComponent> (this)] (int result)
+                        {
+                            if (safe == nullptr)
+                                return;
+                            if (result == 1)
+                                safe->renamePreset();
+                            else if (result == 2)
+                                safe->exportRecipe();
+                        });
+}
+
+void TopBarComponent::renamePreset()
+{
+    auto& presets = processor.getPresetManager();
+    if (! presets.isCurrentUser())
+        return;
+
+    const auto oldName = presets.getCurrentPresetName();
+    auto w = std::make_unique<juce::AlertWindow> ("Rename preset", "New name for \"" + oldName + "\":", juce::MessageBoxIconType::NoIcon);
+    w->addTextEditor ("name", oldName.substring (0, maxNameLength));
+    if (auto* editor = w->getTextEditor ("name"))
+        editor->setInputRestrictions (maxNameLength);
+    w->addButton ("Rename", 1, juce::KeyPress (juce::KeyPress::returnKey));
+    w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+    showDialog (std::move (w), [this] (int result, juce::AlertWindow& win)
+    {
+        if (result != 1)
+            return;
+        const auto name = win.getTextEditorContents ("name").trim();
+        using R = PresetManager::RenameResult;
+        const auto r = processor.getPresetManager().renameCurrentUserPreset (name);
+        if (r == R::ok)
+        {
+            rebuildPresetList();
+            return;
+        }
+        if (r == R::invalidName || r == R::notUser)
+            return;
+        const auto message = r == R::nameTaken ? "\"" + juce::File::createLegalFileName (name) + "\" already exists in USER. Choose another name."
+                                               : juce::String ("Could not rename the preset. Is the file open in another program?");
+        juce::MessageManager::callAsync ([message]
+        {
+            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "RK-61", message);
+        });
+    });
+}
+
+void TopBarComponent::exportRecipe()
+{
+    // Exporta lo que suena ahora (aunque no esté guardado). Por defecto al Escritorio: Documentos puede estar
+    // protegido por Windows ("Acceso controlado a carpetas", D-060).
+    auto& presets = processor.getPresetManager();
+    const auto suggested = juce::File::getSpecialLocation (juce::File::userDesktopDirectory)
+                               .getChildFile (juce::File::createLegalFileName (presets.getCurrentPresetName()) + ".json");
+    chooser = std::make_unique<juce::FileChooser> ("Export recipe", suggested, "*.json");
+    chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles
+                              | juce::FileBrowserComponent::warnAboutOverwriting,
+                          [this] (const juce::FileChooser& fc)
+                          {
+                              const auto file = fc.getResult();
+                              if (file == juce::File())
+                                  return;   // cancelado
+                              juce::String error;
+                              if (processor.getPresetManager().exportRecipe (file, error))
+                                  juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon, "RK-61",
+                                      "Exported:\n" + file.withFileExtension (".json").getFileName() + "\n"
+                                      + file.withFileExtension (PresetManager::fileExtension).getFileName()
+                                      + "\n\nin " + file.getParentDirectory().getFullPathName());
+                              else
+                                  juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "RK-61",
+                                      error + "\n\nIf Windows is protecting that folder, try the Desktop or another folder.");
+                          });
+}
+
 void TopBarComponent::loadPresetFromDisk()
 {
     chooser = std::make_unique<juce::FileChooser> ("Load preset", processor.getPresetManager().getBrowseFolder(), "*.zpreset");
@@ -348,6 +431,8 @@ void TopBarComponent::resized()
     initButton.setBounds (centre.removeFromRight (48));
     centre.removeFromRight (6);
     loadButton.setBounds (centre.removeFromRight (52));
+    centre.removeFromRight (6);
+    moreButton.setBounds (centre.removeFromRight (30));
     centre.removeFromRight (6);
     deleteButton.setBounds (centre.removeFromRight (58));
     centre.removeFromRight (6);

@@ -490,6 +490,7 @@ Python 3.8 o posterior, sin dependencias. En Windows: `py rk61_preset.py …`.
 | `init -o plantilla.json` | Plantilla con todos los valores por defecto (preset Init) |
 | `schema -o rk61_preset.schema.json` | JSON Schema del formato (autocompletado en VS Code, validación de lo que genere una IA) |
 | `params [--all]` | Tabla de parámetros en TSV |
+| `cpp-table -o ../Source/Presets/RecipeTable.h` | La misma tabla como cabecera C++, para la exportación del plugin (D-091) |
 
 Para usar el resultado:
 
@@ -500,7 +501,9 @@ En VS Code, añade `"$schema": "./rk61_preset.schema.json"` al principio del JSO
 
 **Comprobado**: los 100 presets de fábrica pasan a JSON y vuelven a `.zpreset`. Los 51 que traen los 474 parámetros salen **idénticos byte a byte**, incluidos el formato de los números, el orden y el corte de líneas de JUCE. Los 49 antiguos salen con los mismos valores más los 7 parámetros nuevos con su valor por defecto, que es lo que hace el plugin al cargarlos. Los 303 JSON generados cumplen el esquema.
 
-**Mantenimiento**: la tabla de parámetros está dentro de `rk61_preset.py` y sale de `ParameterLayout.cpp`. Si el plugin añade un parámetro, se añade una línea en la tabla. Si sube `presetFormatVersion`, hay que subir `FORMAT_VERSION`.
+**Mantenimiento**: la tabla de parámetros está dentro de `rk61_preset.py` y sale de `ParameterLayout.cpp`. Si el plugin añade un parámetro, se añade una línea en la tabla y se regenera la cabecera del plugin con `cpp-table`. Si sube `presetFormatVersion`, hay que subir `FORMAT_VERSION`. Si la cabecera queda desfasada, el plugin se niega a exportar y lo avisa.
+
+**Desde el plugin**: el menú **...** de la barra de presets tiene **Export recipe**, que escribe la receta `.json` de lo que suena (el mismo JSON que `to-json`, modo exacto) y su `.zpreset` al lado. Para leerla más corta, pásala por `to-preset` y luego `to-json --clean`.
 
 ---
 

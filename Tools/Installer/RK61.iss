@@ -1,10 +1,10 @@
 ﻿; Instalador de Rubikeys RK-61 (Inno Setup 6)
 ; Compilar: abre este archivo con Inno Setup y pulsa Build > Compile (Ctrl+F9).
 ; Antes hay que compilar el RK-61 en Release con el preset "Windows x64 (MSVC + Ninja)".
-; Resultado: build\installer\RK-61-0.1.0-windows-x64-setup.exe
+; Resultado: build\installer\RK-61-0.2.0-windows-x64-setup.exe
 
 #define AppName      "Rubikeys RK-61"
-#define AppVersion   "0.1.0"
+#define AppVersion   "0.2.0"
 #define AppPublisher "Rubikeys"
 #define AppURL       "https://firoh86.github.io/#/sonido/rk-61/guia"
 #define ReleaseDir   "..\..\build\windows-x64\RK61_artefacts\Release"
@@ -29,8 +29,10 @@ PrivilegesRequired=admin
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+; Icono del instalador y de los accesos directos (D-092), con todos los tamaños dibujados a mano.
+SetupIconFile=..\..\Resources\Icons\RK61.ico
 UninstallDisplayName={#AppName}
-UninstallDisplayIcon={app}\RK-61.exe
+UninstallDisplayIcon={app}\RK61.ico
 
 [Languages]
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
@@ -50,11 +52,12 @@ Name: "desktopicon"; Description: "Crear un acceso directo en el escritorio"; Co
 [Files]
 Source: "{#ReleaseDir}\Standalone\RK-61.exe"; DestDir: "{app}"; Components: standalone; Flags: ignoreversion
 Source: "..\..\LICENSE"; DestDir: "{app}"; Components: standalone; Flags: ignoreversion
+Source: "..\..\Resources\Icons\RK61.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ReleaseDir}\VST3\RK-61.vst3\*"; DestDir: "{commoncf64}\VST3\RK-61.vst3"; Components: vst3; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\RK-61.exe"; Components: standalone
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\RK-61.exe"; Components: standalone; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\RK-61.exe"; IconFilename: "{app}\RK61.ico"; Components: standalone
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\RK-61.exe"; IconFilename: "{app}\RK61.ico"; Components: standalone; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\RK-61.exe"; Description: "Abrir RK-61 ahora"; Components: standalone; Flags: nowait postinstall skipifsilent

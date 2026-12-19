@@ -65,6 +65,15 @@ public:
     bool saveUserPreset (const juce::String& name);        // false si es nuevo y USER está lleno
     bool deleteCurrentUserPreset();
 
+    // Renombrar el preset propio cargado (D-091): cambia el nombre del archivo y su atributo "name".
+    // No guarda los mandos actuales: el preset queda como estaba guardado. Sigue en su carpeta.
+    enum class RenameResult { ok, notUser, invalidName, nameTaken, failed };
+    RenameResult renameCurrentUserPreset (const juce::String& newName);
+
+    // Exportar la receta de lo que suena ahora (D-091), aunque no esté guardado: escribe <nombre>.json
+    // (el JSON legible de RubiConversor) y, al lado, <nombre>.zpreset. El nombre sale del archivo elegido.
+    bool exportRecipe (const juce::File& chosenFile, juce::String& error);
+
     // Carpeta para Save/Load: la del preset de usuario actual, o la carpeta del usuario.
     juce::File getBrowseFolder() const;
 

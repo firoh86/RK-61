@@ -9,7 +9,7 @@
 # =====================================================================================
 cmake_minimum_required(VERSION 3.22)
 
-project(RubikeysRK61 VERSION 0.1.0 LANGUAGES C CXX)
+project(RubikeysRK61 VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -32,6 +32,7 @@ set(RK61_CORE_SOURCES
     Source/PluginProcessor.cpp
     Source/Parameters/ParameterLayout.cpp
     Source/Presets/PresetManager.cpp
+    Source/Presets/RecipeExport.cpp
     Source/SynthEngine/Partial.cpp
     Source/SynthEngine/SynthVoice.cpp
     Source/SynthEngine/VoiceManager.cpp)
@@ -66,6 +67,9 @@ juce_add_plugin(RK61
     IS_MIDI_EFFECT               FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS  FALSE
     COPY_PLUGIN_AFTER_BUILD      FALSE
+    # Icono del programa (D-092): lo genera Tools/Icon/draw_icon.py. El de 32 px está dibujado píxel a píxel.
+    ICON_BIG                     "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Icons/rk61_icon_256.png"
+    ICON_SMALL                   "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Icons/rk61_icon_32.png"
     VST3_CATEGORIES              Instrument Synth)
 
 set(RK61_UI_SOURCES

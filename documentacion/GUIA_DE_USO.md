@@ -446,7 +446,7 @@ De izquierda a derecha:
 
 - **RK-61:** la marca. Pulsarla abre esta guía en la web.
 - **Visor de presets** con **<** y **>** para pasar al anterior o al siguiente.
-- **Save · Delete · Load · Init:** guardar tu sonido, borrarlo, cargar un `.zpreset` desde disco y volver al sonido inicial.
+- **Save · Delete · ... · Load · Init:** guardar tu sonido, borrarlo, renombrarlo o exportar su receta (menú **...**), cargar un `.zpreset` desde disco y volver al sonido inicial.
 - **Velocity curve:** *Soft*, *Normal* o *Hard*, para adaptar la respuesta a tu teclado y tu forma de tocar.
 - **Master:** volumen general, con el vúmetro.
 - **Panic:** silencia todo y libera notas atascadas.
@@ -466,6 +466,8 @@ Los presets de fábrica están agrupados por categorías: Piano, E.Piano, Organ,
 
 - **Save** guarda en `%APPDATA%\Rubikeys\RK-61\Presets`. Puedes tener hasta **30** presets de usuario (el menú muestra *USER n/30*). Guardar con un nombre existente pregunta antes de sustituirlo.
 - **Delete** manda el preset a la papelera de reciclaje.
+- **... → Rename...** cambia el nombre de un preset tuyo (solo los de *USER*). Cambia el nombre, no el sonido: si has tocado mandos después de cargarlo, guarda antes con *Save*.
+- **... → Export recipe...** guarda lo que suena ahora, aunque no lo hayas guardado, en dos archivos con el nombre que elijas: la receta `.json` (legible, la misma que usa RubiConversor) y el `.zpreset`. Sirve para hacer copias, compartir un sonido o retocarlo a mano y volver a convertirlo.
 - Los presets de fábrica no se pueden sobrescribir: guarda una copia con otro nombre.
 
 ![Sección USER](img/30-menu-user.png)

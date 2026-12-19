@@ -394,6 +394,23 @@ Formato: contexto → decisión → consecuencias. Si una decisión se revierte,
 - **Pruebas ajustadas:** `piano_afinacion` (el 10.º parcial de La2 sube más de 1100,8 Hz en vez de 1101,5) y `piano_registro` (mide la potencia media de L y R, no solo L).
 - **Riesgo:** al ser global, Felt cambia algo (graves menos puros, afinación estirada). Si no gusta, se puede mantener Felt como estaba con un selector Board (Off / Grand / Upright), opción que se descartó por ahora.
 
+## D-092 — Icono del programa y del instalador
+**Fecha:** 2026-12-19 · **Estado:** Aceptada (a falta de compilar)
+- **Contexto:** el Standalone, sus accesos directos y el instalador usaban el icono genérico de Windows.
+- **Decisión:** un icono propio con los colores de la interfaz (`ThemeColors.h`): chasis carmesí, visor cian (con «RK-61» desde 64 px) y teclado. Lo dibuja `Tools/Icon/draw_icon.py` con cairo, **cada tamaño por separado**: de 16 a 48 px píxel a píxel (teclas negras centradas en el hueco entre blancas, sin bordes borrosos) y en vectorial desde 64 px. El logo manuscrito no sirve para un icono: no se lee a 16 px y sus letras van unidas.
+- **Dónde se usa:** `ICON_BIG` (256 px) e `ICON_SMALL` (32 px, el de la barra de tareas) en `juce_add_plugin`; JUCE construye con ellos el icono del `.exe` (16, 32, 48 y 256). `Resources/Icons/RK61.ico` (16–256, todos dibujados a mano) es el icono del instalador (`SetupIconFile`), de los accesos directos del menú Inicio y del escritorio, y el de «Aplicaciones instaladas».
+- **Consecuencias:** sin efecto en el sonido ni en los códigos del plugin (D-017). El VST3 no lleva icono propio en Windows; el DAW muestra el suyo.
+
+## D-091 — Renombrar presets propios y exportar la receta
+**Fecha:** 2026-12-19 · **Estado:** Aceptada (a falta de compilar y probar)
+- **Petición:** el usuario quiere cambiar el nombre de sus presets guardados y poder sacar la «receta» de un sonido que le guste para guardarla o compartirla.
+- **Decisión:** un botón **...** en la barra superior, entre Delete y Load, abre un menú con dos opciones:
+  - **Rename...** (solo presets de USER): cambia el nombre del archivo en su carpeta y el atributo `name` de dentro. No guarda los mandos actuales; el preset queda como estaba guardado. Si ya existe uno con ese nombre, avisa y no hace nada. Cambiar solo mayúsculas se permite. El tope de 30 no cuenta, porque no se crea ningún preset.
+  - **Export recipe (.json + .zpreset)...**: exporta **lo que suena ahora**, aunque no esté guardado. El usuario elige dónde (por defecto el Escritorio, porque Documentos puede estar protegido, D-060) y se escriben `<nombre>.json` y, al lado, `<nombre>.zpreset`. El JSON es el mismo que da `rk61_preset.py to-json` (modo exacto): nombres en vez de índices, unidades reales y solo lo que difiere del valor por defecto. La categoría solo se escribe si el sonido viene de un preset de fábrica.
+- **Una sola tabla de parámetros:** el exportador (`Source/Presets/RecipeExport.cpp`, C++ estándar sin JUCE) usa `Source/Presets/RecipeTable.h`, que **genera** `RubiConversor/rk61_preset.py cpp-table`. Si se añade un parámetro, se añade en la tabla del conversor y se vuelve a generar la cabecera. Si la tabla no coincide con los parámetros del plugin, la exportación se niega con un aviso en vez de escribir una receta incompleta.
+- **Comprobado** (sin compilar el plugin): el exportador, compilado aparte, da exactamente el mismo JSON que el conversor con los 157 presets de fábrica y uno de usuario, también con un nombre con comillas, barra y caracteres no ASCII; y ese JSON vuelve al mismo preset con `to-preset`. `PresetManager.cpp` y `TopBarComponent.cpp` pasan una comprobación de sintaxis contra JUCE 9.0.7 (GCC, sin avisos).
+- **Pendiente:** compilar con MSVC y probar en Standalone y en FL Studio. Importar un JSON desde el plugin queda para más adelante (por ahora, `to-preset` y Load).
+
 ## D-090 — Categoría en el visor de presets
 **Fecha:** 2026-12-17 · **Estado:** Aceptada (a falta de compilar)
 - **Contexto:** el usuario quiere ver en qué categoría está el preset que suena.

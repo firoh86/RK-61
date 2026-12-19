@@ -11,6 +11,7 @@ Uso rápido:
     python rk61_preset.py init -o plantilla.json               -> preset Init completo
     python rk61_preset.py schema -o rk61_preset.schema.json    -> JSON Schema
     python rk61_preset.py params                               -> tabla de los 474 parámetros
+    python rk61_preset.py cpp-table -o ../Source/Presets/RecipeTable.h   -> la misma tabla para el plugin
 
 Sin dependencias: solo la biblioteca estándar de Python 3.8+.
 
@@ -830,6 +831,64 @@ def build_schema():
 
 
 # =====================================================================================
+#  Tabla para el plugin (C++): Source/Presets/RecipeTable.h
+# =====================================================================================
+def build_cpp_table():
+    """Cabecera C++ con la tabla de parámetros, para que el plugin exporte recetas con el mismo formato."""
+    def cstr(t):
+        return '"' + str(t).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+    choice_sets = {}
+    for p in PARAMS:
+        if p.kind == "choice":
+            key = tuple(p.choices)
+            if key not in choice_sets:
+                choice_sets[key] = "choices%d" % len(choice_sets)
+    out = ["// GENERADO por RubiConversor/rk61_preset.py (orden: cpp-table). No editar a mano:",
+           "// si cambian los parámetros, se cambia la tabla de rk61_preset.py y se vuelve a generar.",
+           "#pragma once",
+           "",
+           "namespace rk61::recipe",
+           "{",
+           "enum class Kind { Float, Int, Bool, Choice };",
+           "",
+           "struct ParamInfo",
+           "{",
+           "    const char* id;             // id del parámetro en el APVTS",
+           "    const char* path;           // ruta en el JSON legible, separada por '/' (los números son posiciones de lista)",
+           "    Kind kind;",
+           "    float defaultValue;         // valor por defecto guardado (float32, como el plugin)",
+           "    int numChoices;",
+           "    const char* const* choices; // nombres de las opciones (Kind::Choice)",
+           "};",
+           ""]
+    for key, name in choice_sets.items():
+        out.append("inline constexpr const char* %s[] = { %s };" % (name, ", ".join(cstr(c) for c in key)))
+    out.append("")
+    out.append("// En el orden lógico del JSON (el mismo que rk61_preset.py).")
+    out.append("inline constexpr ParamInfo params[] =")
+    out.append("{")
+    kinds = {"float": "Kind::Float", "int": "Kind::Int", "bool": "Kind::Bool", "choice": "Kind::Choice"}
+    for p in PARAMS:
+        path = "/".join(str(x) for x in p.path)
+        d = f32(p.default_stored())
+        dv = "%.9g" % d              # 9 cifras: vuelve exactamente al mismo float32
+        if "." not in dv and "e" not in dv:
+            dv += ".0"
+        if p.kind == "choice":
+            ch = "%d, %s" % (len(p.choices), choice_sets[tuple(p.choices)])
+        else:
+            ch = "0, nullptr"
+        out.append("    { %s, %s, %s, %sf, %s }," % (cstr(p.id), cstr(path), kinds[p.kind], dv, ch))
+    out.append("};")
+    out.append("")
+    out.append("inline constexpr int numParams = %d;" % len(PARAMS))
+    out.append("inline constexpr int formatVersion = %d;   // presetFormatVersion que describe esta tabla" % FORMAT_VERSION)
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+# =====================================================================================
 #  Línea de órdenes
 # =====================================================================================
 ILLEGAL = '"#@,;:<>*^|?\\/'
@@ -947,6 +1006,17 @@ def cmd_schema(args):
     return 0
 
 
+def cmd_cpp_table(args):
+    text = build_cpp_table()
+    if args.output:
+        with open(args.output, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        print("OK  -> " + args.output)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def cmd_params(args):
     rows = ["id\truta JSON\ttipo\trango\tpor defecto\tunidad\tdescripción"]
     for p in PARAMS:
@@ -996,6 +1066,10 @@ def main(argv=None):
     f = sub.add_parser("params", help="tabla de parámetros (TSV)")
     f.add_argument("--all", action="store_true", help="incluye los parciales 2-4")
     f.set_defaults(func=cmd_params)
+
+    h = sub.add_parser("cpp-table", help="escribe la tabla de parámetros para el plugin (Source/Presets/RecipeTable.h)")
+    h.add_argument("-o", "--output")
+    h.set_defaults(func=cmd_cpp_table)
 
     args = ap.parse_args(argv)
     return args.func(args)

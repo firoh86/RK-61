@@ -2,6 +2,10 @@
 
 Resumen de la historia del proyecto. El detalle está en `documentacion/BITACORA.md` y `documentacion/DECISIONES.md`.
 
+## 0.2.0
+- Menú **...** en la barra de presets: **Rename** (presets de USER) y **Export recipe** (`.json` + `.zpreset` de lo que suena ahora). La tabla de parámetros del exportador la genera RubiConversor (D-091).
+- Icono propio para el programa, sus accesos directos y el instalador (D-092).
+
 ## 0.1.0 — primera versión pública
 - Sintetizador de 4 parciales con 7 motores (Analog, Piano, FM, E.Piano, String, Modal, Organ).
 - Filtros LP24/LP12/HP/BP/Notch/Vowel, LFO, matriz de modulación, macros y MIDI Learn.

@@ -1,4 +1,6 @@
 #include "PresetManager.h"
+#include "RecipeExport.h"
+#include "RecipeTable.h"
 #include "../Parameters/ParameterIDs.h"
 
 #include <FactoryPresets.h>
@@ -274,6 +276,99 @@ bool PresetManager::deleteCurrentUserPreset()
     currentIndex = -1;
     currentFile = juce::File();
     rescan();
+    return true;
+}
+
+PresetManager::RenameResult PresetManager::renameCurrentUserPreset (const juce::String& newName)
+{
+    if (! isCurrentUser())
+        return RenameResult::notUser;   // los de fábrica no se tocan
+
+    const auto legal = juce::File::createLegalFileName (newName.trim());
+    if (legal.isEmpty())
+        return RenameResult::invalidName;
+
+    const auto oldFile = bank[currentIndex].file;
+    const auto newFile = oldFile.getSiblingFile (legal + fileExtension);
+    if (newFile.getFullPathName() == oldFile.getFullPathName())
+        return RenameResult::ok;   // mismo nombre: nada que hacer
+
+    // En Windows File compara sin distinguir mayúsculas: cambiar solo mayúsculas ("pad" -> "Pad") se permite.
+    if (newFile.existsAsFile() && newFile != oldFile)
+        return RenameResult::nameTaken;
+
+    auto xml = juce::XmlDocument::parse (oldFile);
+    if (! oldFile.moveFileTo (newFile))
+        return RenameResult::failed;
+
+    // El nombre del archivo es el que manda al cargar; el atributo se actualiza para que no quede el viejo dentro.
+    if (xml != nullptr && xml->hasTagName (rootTag))
+    {
+        xml->setAttribute ("name", legal);
+        xml->writeTo (newFile);
+    }
+
+    currentName = legal;
+    currentFile = newFile;
+    rescan();   // vuelve a encontrar el preset por su archivo nuevo
+    return RenameResult::ok;
+}
+
+bool PresetManager::exportRecipe (const juce::File& chosenFile, juce::String& error)
+{
+    const auto jsonFile = chosenFile.withFileExtension (".json");
+    const auto presetFile = chosenFile.withFileExtension (fileExtension);
+    const auto name = jsonFile.getFileNameWithoutExtension();
+
+    // La tabla de RubiConversor tiene que describir exactamente los parámetros del plugin.
+    int missing = 0;
+    for (const auto& p : recipe::params)
+        if (apvts.getRawParameterValue (p.id) == nullptr)
+            ++missing;
+    int ranged = 0;
+    for (auto* p : apvts.processor.getParameters())
+        if (dynamic_cast<juce::RangedAudioParameter*> (p) != nullptr)
+            ++ranged;
+    if (missing > 0 || ranged != recipe::numParams || recipe::formatVersion != presetFormatVersion)
+    {
+        error = "The recipe table is out of date (RecipeTable.h): regenerate it with "
+                "rk61_preset.py cpp-table and rebuild.";
+        jassertfalse;
+        return false;
+    }
+
+    // Categoría: la del banco de fábrica; los presets propios y los sonidos sin guardar van sin categoría.
+    juce::String category;
+    if (currentIndex >= 0 && currentIndex < bank.size() && bank[currentIndex].factory)
+        category = bank[currentIndex].category;
+
+    const auto text = recipe::toJson (name.toStdString(), category.toStdString(), [this] (const char* id)
+    {
+        return apvts.getRawParameterValue (id)->load();
+    });
+
+    if (! jsonFile.replaceWithText (juce::String::fromUTF8 (text.c_str(), (int) text.size()), false, false, "\n"))
+    {
+        error = "Could not write:\n" + jsonFile.getFullPathName();
+        return false;
+    }
+
+    auto xml = createStateXml();
+    if (xml == nullptr)
+    {
+        error = "Could not create the preset.";
+        return false;
+    }
+    xml->setAttribute ("name", name);
+    if (category.isNotEmpty())
+        xml->setAttribute ("category", category);
+    else
+        xml->removeAttribute ("category");
+    if (! xml->writeTo (presetFile))
+    {
+        error = "Could not write:\n" + presetFile.getFullPathName();
+        return false;
+    }
     return true;
 }
 

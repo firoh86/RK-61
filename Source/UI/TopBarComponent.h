@@ -38,6 +38,9 @@ private:
     void rebuildPresetList();
     void savePreset();
     void deletePreset();
+    void showPresetMenu();       // botón "...": Rename / Export recipe (D-091)
+    void renamePreset();
+    void exportRecipe();
     void showDialog (std::unique_ptr<juce::AlertWindow> w, std::function<void (int, juce::AlertWindow&)> onResult);
     void loadPresetFromDisk();
 
@@ -46,7 +49,7 @@ private:
 
     juce::TextButton prevButton { "<" }, nextButton { ">" };
     juce::ComboBox presetBox;
-    juce::TextButton saveButton { "Save" }, deleteButton { "Delete" }, loadButton { "Load" }, initButton { "Init" };
+    juce::TextButton saveButton { "Save" }, deleteButton { "Delete" }, moreButton { "..." }, loadButton { "Load" }, initButton { "Init" };
     juce::TextButton panicButton { "Panic" }, audioButton { "Audio / MIDI" }, fullButton { "Full" }, keysButton { "Keys" };
     StealthCombo velocityCurve;
     StealthKnob master;
